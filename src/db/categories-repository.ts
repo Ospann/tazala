@@ -10,6 +10,13 @@ export interface CategoryThresholds {
   largeVideoBytes: number;
 }
 
+export type CategoryScreenKind = CategoryKind | 'quick';
+
+export interface QuickCleanSummary {
+  count: number;
+  bytes: number;
+}
+
 export interface CategorySummary {
   kind: CategoryKind;
   count: number;
@@ -111,6 +118,26 @@ export async function getCategorySummaries(
   return { similar, duplicates, screenshots, blurry, videos };
 }
 
+export async function getQuickCleanSummary(db: SQLiteDatabase): Promise<QuickCleanSummary> {
+  const row = await db.getFirstAsync<{ items: number | null; bytes: number | null }>(
+    `WITH members AS (
+      SELECT g.kind, g.group_id, g.asset_id, g.is_best, a.file_size
+      FROM similar_groups g JOIN assets a ON a.id = g.asset_id
+      WHERE ${NOT_IN_TRASH}
+    ),
+    valid AS (SELECT kind, group_id FROM members GROUP BY kind, group_id HAVING COUNT(*) > 1),
+    grouped AS (
+      SELECT m.* FROM members m JOIN valid v ON v.kind = m.kind AND v.group_id = m.group_id
+    ),
+    candidates AS (
+      SELECT DISTINCT asset_id, file_size FROM grouped
+      WHERE is_best = 0 AND asset_id NOT IN (SELECT asset_id FROM grouped WHERE is_best = 1)
+    )
+    SELECT COUNT(*) AS items, SUM(file_size) AS bytes FROM candidates`,
+  );
+  return { count: row?.items ?? 0, bytes: row?.bytes ?? 0 };
+}
+
 export async function getCategoryItems(
   db: SQLiteDatabase,
   kind: 'screenshots' | 'blurry' | 'videos',
@@ -127,6 +154,7 @@ export async function getCategoryItems(
 }
 
 export interface MediaGroup {
+  kind: GroupKind;
   groupId: number;
   bestAssetId: string;
   items: MediaItem[];
@@ -149,7 +177,7 @@ export async function getGroups(
   for (const row of rows) {
     let group = groups.get(row.group_id);
     if (!group) {
-      group = { groupId: row.group_id, bestAssetId: '', items: [] };
+      group = { kind: groupKindFor(kind), groupId: row.group_id, bestAssetId: '', items: [] };
       groups.set(row.group_id, group);
     }
     group.items.push(toMediaItem(row));

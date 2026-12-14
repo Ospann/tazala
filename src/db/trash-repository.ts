@@ -3,7 +3,14 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { chunk, insertRows, placeholders } from './database';
 import { MEDIA_ITEM_COLUMNS, toMediaItem, type MediaItem, type MediaItemRow } from './media-item';
 
-export type TrashSource = 'similar' | 'duplicates' | 'screenshots' | 'blurry' | 'videos' | 'swipe';
+export type TrashSource =
+  | 'similar'
+  | 'duplicates'
+  | 'screenshots'
+  | 'blurry'
+  | 'videos'
+  | 'quick'
+  | 'swipe';
 
 export async function addToTrash(
   db: SQLiteDatabase,

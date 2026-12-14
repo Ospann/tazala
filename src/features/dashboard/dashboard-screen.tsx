@@ -21,6 +21,7 @@ import { categoryOrder } from './category-meta';
 import { FreedHero } from './freed-hero';
 import { LimitedAccessBanner, PermissionDenied } from './permission-notice';
 import { ScanCard } from './scan-card';
+import { StorageCard } from './storage-card';
 
 export function DashboardScreen() {
   const styles = useStyles();
@@ -116,8 +117,25 @@ export function DashboardScreen() {
             />
           </Animated.View>
 
+          <StorageCard mediaBytes={library.totals.totalBytes} revision={library.revision} />
+
           {status === 'limited' ? <LimitedAccessBanner /> : null}
           <ScanCard />
+
+          {library.quickClean.count > 0 && phase === 'idle' ? (
+            <Animated.View entering={FadeInDown.delay(120).duration(450)}>
+              <Button
+                label={t('dashboard.quickClean', { size: format.bytes(library.quickClean.bytes) })}
+                icon="sparkles-outline"
+                size="large"
+                variant="secondary"
+                accessibilityHint={t('dashboard.quickCleanHint', {
+                  count: library.quickClean.count,
+                })}
+                onPress={() => router.push('/quick-clean')}
+              />
+            </Animated.View>
+          ) : null}
 
           <Animated.View entering={FadeInDown.delay(160).duration(450)}>
             <Button

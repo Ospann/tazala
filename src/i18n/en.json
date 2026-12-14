@@ -61,7 +61,14 @@
     "itemCount_one": "{{count}} file",
     "itemCount_other": "{{count}} files",
     "cloudOnly_one": "{{count}} photo is stored only in iCloud and wasn't analyzed.",
-    "cloudOnly_other": "{{count}} photos are stored only in iCloud and weren't analyzed."
+    "cloudOnly_other": "{{count}} photos are stored only in iCloud and weren't analyzed.",
+    "storageTitle": "Phone storage",
+    "storageUsed": "{{used}} of {{total}} used",
+    "storageFree": "{{size}} free",
+    "storageMedia": "photos and videos {{size}}",
+    "quickClean": "Quick clean · {{size}}",
+    "quickCleanHint_one": "Review {{count}} extra copy before moving it to the trash",
+    "quickCleanHint_other": "Review {{count}} extra copies before moving them to the trash"
   },
   "scan": {
     "title": "Analyzing your gallery",
@@ -100,6 +107,11 @@
       "title": "Large videos",
       "description": "Videos above the size threshold, largest first. You can change the threshold in Settings.",
       "empty": "No large videos found."
+    },
+    "quick": {
+      "title": "Quick clean",
+      "description": "Exact duplicates and similar shots in one place. The best photo in each group stays; the rest are marked. Check the marks, then move them to the Tazala trash — nothing is deleted until you confirm in the trash.",
+      "empty": "No duplicates or similar shots found."
     }
   },
   "category": {

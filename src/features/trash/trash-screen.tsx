@@ -18,7 +18,7 @@ import { useSelectionMode } from '@/components/use-selection-mode';
 import { getDatabase } from '@/db/database';
 import { matchesMediaFilter, type MediaFilter, type MediaItem } from '@/db/media-item';
 import { getTrashItems, restoreFromTrash } from '@/db/trash-repository';
-import { preloadInterstitial, showInterstitial } from '@/features/ads/interstitial-ad';
+import { preloadInterstitial, maybeShowInterstitial } from '@/features/ads/interstitial-ad';
 import { maybeRequestReview } from '@/features/review/store-review';
 import { useLibraryStore } from '@/stores/library-store';
 import { createStyles, useTheme } from '@/theme/theme-provider';
@@ -131,7 +131,7 @@ export function TrashScreen() {
       const result = await deleteFromLibrary(targetIds);
       mode.exit();
       if (result.deletedCount > 0) {
-        await showInterstitial();
+        await maybeShowInterstitial();
         setOutcome(result);
       }
       if (result.cancelled && result.deletedCount === 0) {

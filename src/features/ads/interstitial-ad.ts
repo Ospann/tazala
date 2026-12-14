@@ -6,6 +6,11 @@ import mobileAds, {
   TestIds,
 } from 'react-native-google-mobile-ads';
 
+import { getDatabase } from '@/db/database';
+import { readAll, writeValue } from '@/db/key-value-repository';
+
+import { shouldShowAd } from './ad-policy';
+
 const PRODUCTION_UNIT_ID: string | undefined =
   Platform.OS === 'ios'
     ? process.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_IOS
@@ -53,7 +58,31 @@ export function preloadInterstitial(): void {
   });
 }
 
-export function showInterstitial(): Promise<void> {
+function parseTimestamp(value: string | undefined): number | null {
+  if (value === undefined) return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export async function maybeShowInterstitial(): Promise<void> {
+  try {
+    const db = await getDatabase();
+    const stats = await readAll(db, 'stats');
+    const now = Date.now();
+    const successfulDeletes = Number(stats.successfulDeletes ?? 0);
+    if (!shouldShowAd(successfulDeletes, parseTimestamp(stats.lastAdShownAt), now)) return;
+    if (!ad || !loaded) {
+      preloadInterstitial();
+      return;
+    }
+    await writeValue(db, 'stats', 'lastAdShownAt', String(now));
+    await showInterstitial();
+  } catch (error) {
+    if (__DEV__) console.warn(error);
+  }
+}
+
+function showInterstitial(): Promise<void> {
   const current = ad;
   if (!current || !loaded) {
     preloadInterstitial();

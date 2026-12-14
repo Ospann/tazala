@@ -16,17 +16,18 @@ import { Screen } from '@/components/screen';
 import { SelectionBar } from '@/components/selection-bar';
 import { useSelection } from '@/components/use-selection';
 import { useSelectionMode } from '@/components/use-selection-mode';
-import type { CategoryKind, MediaGroup } from '@/db/categories-repository';
+import type { CategoryKind, CategoryScreenKind, MediaGroup } from '@/db/categories-repository';
 import { getDatabase } from '@/db/database';
 import type { MediaItem } from '@/db/media-item';
 import { addToTrash } from '@/db/trash-repository';
-import { categoryIcons } from '@/features/dashboard/category-meta';
+import { categoryIcons, quickCleanIcon } from '@/features/dashboard/category-meta';
 import { useLibraryStore } from '@/stores/library-store';
 import { useScanStore } from '@/stores/scan-store';
 import { createStyles, useTheme } from '@/theme/theme-provider';
 import { useFormat } from '@/utils/use-format';
 
 import { GroupCard } from './group-card';
+import { suggestedFromGroups } from './suggestions';
 import { useCategoryData } from './use-category-data';
 import { VideoRow } from './video-row';
 
@@ -36,7 +37,7 @@ export function isCategoryKind(value: unknown): value is CategoryKind {
   return typeof value === 'string' && (kinds as readonly string[]).includes(value);
 }
 
-export function CategoryScreen({ kind }: { kind: CategoryKind }) {
+export function CategoryScreen({ kind }: { kind: CategoryScreenKind }) {
   const styles = useStyles();
   const theme = useTheme();
   const { t } = useTranslation();
@@ -51,13 +52,11 @@ export function CategoryScreen({ kind }: { kind: CategoryKind }) {
     if (!data) return [];
     return data.type === 'groups' ? data.groups.flatMap((group) => group.items) : data.items;
   }, [data]);
-  const allIds = useMemo(() => allItems.map((item) => item.id), [allItems]);
-  const suggestedIds = useMemo(() => {
-    if (data?.type !== 'groups') return allIds;
-    return data.groups.flatMap((group) =>
-      group.items.filter((item) => item.id !== group.bestAssetId).map((item) => item.id),
-    );
-  }, [allIds, data]);
+  const allIds = useMemo(() => [...new Set(allItems.map((item) => item.id))], [allItems]);
+  const suggestedIds = useMemo(
+    () => (data?.type === 'groups' ? suggestedFromGroups(data.groups) : allIds),
+    [allIds, data],
+  );
 
   const selection = useSelection(allIds);
   const { set: setSelection, clear: clearSelection, toggle: toggleSelection } = selection;
@@ -185,7 +184,9 @@ export function CategoryScreen({ kind }: { kind: CategoryKind }) {
   } else if (allItems.length === 0) {
     content = (
       <EmptyState
-        icon={scanning ? 'hourglass-outline' : categoryIcons[kind]}
+        icon={
+          scanning ? 'hourglass-outline' : kind === 'quick' ? quickCleanIcon : categoryIcons[kind]
+        }
         title={scanning ? t('category.scanningTitle') : t('category.emptyTitle')}
         message={scanning ? t('category.scanningBody') : t(`categories.${kind}.empty`)}
       />
@@ -194,7 +195,7 @@ export function CategoryScreen({ kind }: { kind: CategoryKind }) {
     content = (
       <FlashList<MediaGroup>
         data={data.groups}
-        keyExtractor={(group) => `${group.groupId}`}
+        keyExtractor={(group) => `${group.kind}-${group.groupId}`}
         renderItem={({ item }) => (
           <GroupCard
             group={item}
