@@ -257,7 +257,13 @@
     "about": "About",
     "rateApp": "Rate the app",
     "version": "Tazala {{version}}",
-    "free": "Tazala is free and supported by ads. Your photos never leave the phone."
+    "free": "Tazala is free and supported by ads. Your photos never leave the phone.",
+    "reminders": "Reminders",
+    "remindersDescription": "A quiet reminder if you haven't opened Tazala for two weeks and there is something to clean. Created on the device, no data is sent.",
+    "remindersOff": "Off",
+    "remindersBiweekly": "Every two weeks",
+    "remindersDeniedTitle": "Notifications are off",
+    "remindersDeniedBody": "Allow notifications for Tazala in the system settings to get reminders."
   },
   "privacy": {
     "title": "Privacy policy",
@@ -320,5 +326,12 @@
     "cardTitle": "Freed up on my phone",
     "cardBody": "Duplicates, blurry shots and old screenshots, cleaned in minutes",
     "message": "{{size}} freed up on my phone with Tazala. Photos never leave the phone."
+  },
+  "reminders": {
+    "title": "Time to tidy up your gallery",
+    "screenshotsBody_one": "{{formatted}} screenshot is taking up {{size}}. Review it in a couple of minutes.",
+    "screenshotsBody_other": "{{formatted}} screenshots are taking up {{size}}. Review them in a couple of minutes.",
+    "cleanableBody": "Duplicates, similar shots and screenshots: about {{size}} can be freed.",
+    "channel": "Cleanup reminders"
   }
 }

@@ -1,0 +1,338 @@
+{
+  "_needsNativeReview": ["*"],
+  "common": {
+    "back": "Geri",
+    "cancel": "Vazgeç",
+    "close": "Kapat",
+    "next": "İleri",
+    "retry": "Tekrar dene",
+    "great": "Harika",
+    "errorTitle": "Bir sorun oluştu",
+    "errorBody": "Veriler yüklenemedi. Lütfen tekrar deneyin.",
+    "select": "Seç",
+    "done": "Bitti"
+  },
+  "units": {
+    "b": "B",
+    "kb": "KB",
+    "mb": "MB",
+    "gb": "GB"
+  },
+  "onboarding": {
+    "intro": {
+      "title": "Birkaç dakikada yer açın",
+      "body": "Tazala benzer kareleri, kopyaları, ekran görüntülerini, bulanık fotoğrafları ve büyük videoları bulur; galerinizi hızla düzenlersiniz."
+    },
+    "privacy": {
+      "title": "Fotoğraflarınız telefondan çıkmaz",
+      "body": "Tüm analiz bu cihazda yapılır. Tazala'nın sunucusu ya da hesap sistemi yoktur; fotoğraf ve videolarınız hiçbir yere yüklenmez."
+    },
+    "access": {
+      "title": "Galeri erişimi",
+      "body": "Tazala'nın fotoğraf ve videolarınızı analiz edebilmesi için erişim gerekir. Onayınız olmadan hiçbir şey silinmez."
+    },
+    "continueWithout": "Erişim vermeden devam et",
+    "pageOf": "Sayfa {{page}}/{{total}}"
+  },
+  "permission": {
+    "deniedTitle": "Fotoğraflara erişim yok",
+    "deniedBody": "Tazala galerinizi göremiyor. Temizliğe başlamak için Ayarlar'da fotoğraf ve videolara erişim izni verin.",
+    "openSettings": "Ayarları aç",
+    "limitedTitle": "Yalnızca seçili fotoğraflara erişim",
+    "limitedBody": "Tazala yalnızca seçtiğiniz fotoğrafları görüyor, bu yüzden sonuçlar eksik olacak. Daha fazla fotoğraf seçin ya da tam erişim verin.",
+    "changeSelection": "Seçimi değiştir",
+    "allowFull": "Tam erişim ver"
+  },
+  "dashboard": {
+    "freedTitle": "Tazala ile açılan yer",
+    "freedA11y": "Tazala ile açılan yer: {{size}}",
+    "deletedCount_one": "{{formatted}} dosya silindi",
+    "deletedCount_other": "{{formatted}} dosya silindi",
+    "photos_one": "fotoğraf",
+    "photos_other": "fotoğraf",
+    "videos_one": "video",
+    "videos_other": "video",
+    "occupied": "dolu",
+    "swipe": "Kaydırarak düzenle",
+    "categoriesTitle": "Neler temizlenebilir",
+    "analyzing": "Analiz ediliyor…",
+    "nothingFound": "Bir şey bulunamadı",
+    "groupCount_one": "{{count}} grup · {{items}} fazlalık",
+    "groupCount_other": "{{count}} grup · {{items}} fazlalık",
+    "itemCount_one": "{{count}} dosya",
+    "itemCount_other": "{{count}} dosya",
+    "cloudOnly_one": "{{count}} fotoğraf yalnızca iCloud'da duruyor ve analiz edilmedi.",
+    "cloudOnly_other": "{{count}} fotoğraf yalnızca iCloud'da duruyor ve analiz edilmedi.",
+    "storageTitle": "Telefon depolama alanı",
+    "storageUsed": "{{used}} / {{total}} kullanılıyor",
+    "storageFree": "{{size}} boş",
+    "storageMedia": "fotoğraf ve videolar {{size}}",
+    "quickClean": "Hızlı temizlik · {{size}}",
+    "quickCleanHint_one": "Çöp kutusuna taşımadan önce {{count}} fazla kopyayı gözden geçirin",
+    "quickCleanHint_other": "Çöp kutusuna taşımadan önce {{count}} fazla kopyayı gözden geçirin"
+  },
+  "scan": {
+    "title": "Galeriniz analiz ediliyor",
+    "paused": "Analiz duraklatıldı",
+    "syncing_one": "Galeri okunuyor: {{formatted}} dosya",
+    "syncing_other": "Galeri okunuyor: {{formatted}} dosya",
+    "analyzing": "{{processed}}/{{total}} fotoğraf analiz edildi",
+    "grouping": "Benzer fotoğraflar aranıyor…",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "errorTitle": "Analiz durdu",
+    "errorBody": "Galeri analiz edilirken bir sorun oluştu. Şu ana kadar bulunan sonuçlar kaydedildi."
+  },
+  "categories": {
+    "similar": {
+      "title": "Benzer fotoğraflar",
+      "description": "Birkaç dakika içinde çekilmiş kare serileri. Her gruptaki en iyi fotoğraf kalır, diğerleri silinmek üzere işaretlenir. Tam ekran görüp karşılaştırmak için fotoğrafa, seçimi değiştirmek için daireye dokunun.",
+      "empty": "Benzer fotoğraf serisi bulunamadı."
+    },
+    "duplicates": {
+      "title": "Kopyalar",
+      "description": "Aynı fotoğrafın birebir kopyaları. Her grupta bir kopya kalır. Tam ekran görmek için fotoğrafa, seçimi değiştirmek için daireye dokunun.",
+      "empty": "Kopya bulunamadı."
+    },
+    "screenshots": {
+      "title": "Ekran görüntüleri",
+      "description": "Ekran görüntüleri, en yeniler önce. Artık gerekmeyenleri seçin.",
+      "empty": "Ekran görüntüsü bulunamadı."
+    },
+    "blurry": {
+      "title": "Bulanık",
+      "description": "Odak dışı ya da titrek görünen fotoğraflar, en bulanıklar önce.",
+      "empty": "Bulanık fotoğraf bulunamadı."
+    },
+    "videos": {
+      "title": "Büyük videolar",
+      "description": "Boyut eşiğini aşan videolar, en büyükler önce. Eşiği Ayarlar'dan değiştirebilirsiniz.",
+      "empty": "Büyük video bulunamadı."
+    },
+    "quick": {
+      "title": "Hızlı temizlik",
+      "description": "Birebir kopyalar ve benzer kareler tek yerde. Her gruptaki en iyi fotoğraf kalır, diğerleri işaretlenir. İşaretleri kontrol edip Tazala çöp kutusuna taşıyın; çöp kutusunda onaylayana kadar hiçbir şey silinmez.",
+      "empty": "Kopya ya da benzer kare bulunamadı."
+    },
+    "oldScreenshots": {
+      "title": "Eski ekran görüntüleri",
+      "description": "30 günden eski ekran görüntüleri, en eskiler önce. Çoğu artık gerekmez.",
+      "empty": "30 günden eski ekran görüntüsü yok."
+    },
+    "recordings": {
+      "title": "Ekran kayıtları",
+      "description": "Ekran kayıtları, en büyükler önce. Genelde çok yer kaplarlar.",
+      "empty": "Ekran kaydı bulunamadı."
+    },
+    "messengers": {
+      "title": "Mesajlaşma uygulamalarından",
+      "description": "WhatsApp ve Telegram'ın kaydettiği fotoğraf ve videolar, en yeniler önce. Capsler, iletilen görseller ve fişler genelde burada birikir.",
+      "empty": "WhatsApp ya da Telegram medyası bulunamadı."
+    }
+  },
+  "category": {
+    "groupsSubtitle_one": "{{formatted}} grup",
+    "groupsSubtitle_other": "{{formatted}} grup",
+    "itemsSubtitle_one": "{{formatted}} dosya",
+    "itemsSubtitle_other": "{{formatted}} dosya",
+    "itemA11y": "{{date}}, {{size}}, {{state}}",
+    "moved_one": "{{count}} dosya Tazala çöp kutusuna taşındı",
+    "moved_other": "{{count}} dosya Tazala çöp kutusuna taşındı",
+    "emptyTitle": "Burası tertemiz",
+    "scanningTitle": "Analiz sürüyor",
+    "scanningBody": "Analiz bitince sonuçlar burada görünecek."
+  },
+  "groups": {
+    "best": "En iyi",
+    "keep": "kalsın",
+    "markedForTrash": "silinmek üzere seçildi",
+    "notSelected": "seçilmedi",
+    "summary_one": "{{count}} fotoğraf · {{size}} yer açılır",
+    "summary_other": "{{count}} fotoğraf · {{size}} yer açılır",
+    "itemA11y": "Fotoğraf {{index}}/{{total}}. {{best}} {{state}}",
+    "toggleA11y": "Silmek için işaretle"
+  },
+  "selection": {
+    "summary_one": "{{count}} seçildi · {{size}}",
+    "summary_other": "{{count}} seçildi · {{size}}",
+    "selectAll": "Tümünü seç",
+    "clear": "Seçimi kaldır",
+    "moveToTrash_one": "Tazala çöp kutusuna: {{count}}",
+    "moveToTrash_other": "Tazala çöp kutusuna: {{count}}"
+  },
+  "swipe": {
+    "title": "Kaydırarak düzenle",
+    "chooseMonth": "Bir ay seçin",
+    "randomHint": "Tüm galeriden rastgele bir seçki",
+    "monthLabel_one": "{{month}} · {{formatted}} öğe",
+    "monthLabel_other": "{{month}} · {{formatted}} öğe",
+    "monthDone": "Gözden geçirildi",
+    "monthProgress": "{{reviewed}}/{{total}} gözden geçirildi",
+    "emptyTitle": "Henüz bir şey yok",
+    "emptyBody": "Galeri analiz edildikten sonra fotoğraf ve videolar burada görünecek.",
+    "position": "{{current}}/{{total}}",
+    "keep": "Tut",
+    "toTrash": "Sil",
+    "undo": "Geri al",
+    "keepHint": "Bu öğeyi tutar ve sıradakini gösterir",
+    "trashHint": "Bu öğeyi Tazala çöp kutusuna taşır",
+    "cardHint": "Silmek için sola, tutmak için sağa kaydırın ya da aşağıdaki düğmeleri kullanın",
+    "cardA11y": "{{date}} tarihli fotoğraf, {{size}}",
+    "gestureHint": "← sil   ·   tut →",
+    "allDoneTitle": "Zaten gözden geçirildi",
+    "allDoneBody": "Buradaki tüm fotoğraf ve videoları gözden geçirdiniz.",
+    "finishedTitle": "Bitti!",
+    "finishedBody_one": "{{count}} öğe ({{size}}) Tazala çöp kutusunda. Siz onaylamadan hiçbir şey silinmez.",
+    "finishedBody_other": "{{count}} öğe ({{size}}) Tazala çöp kutusunda. Siz onaylamadan hiçbir şey silinmez.",
+    "otherMonths": "Diğer aylar",
+    "cardVideoA11y": "{{date}} tarihli video, {{duration}}, {{size}}",
+    "mute": "Sesi kapat",
+    "unmute": "Sesi aç",
+    "random_all": "Rastgele fotoğraf ve videolar",
+    "random_photo": "Rastgele fotoğraflar",
+    "random_video": "Rastgele videolar",
+    "largestTitle": "En büyükler önce",
+    "largestHint": "Gözden geçirmediğiniz en büyük 200 dosya",
+    "onThisDayTitle": "Bugün geçmişte",
+    "onThisDayHint_one": "Geçmiş yıllarda bu tarihte çekilmiş {{formatted}} dosya",
+    "onThisDayHint_other": "Geçmiş yıllarda bu tarihte çekilmiş {{formatted}} dosya"
+  },
+  "trash": {
+    "title": "Tazala çöp kutusu",
+    "open": "Çöp kutusunu aç",
+    "openWithCount_one": "Tazala çöp kutusu, {{count}} dosya",
+    "openWithCount_other": "Tazala çöp kutusu, {{count}} dosya",
+    "description": "Buradakilerin hiçbiri henüz silinmedi. Görmek için fotoğrafa dokunun. Yalnızca bazı dosyaları geri almak ya da silmek için Seç'e dokunun veya hepsini birden silin.",
+    "emptyTitle": "Çöp kutusu boş",
+    "emptyBody": "Kategorilerde ya da kaydırma modunda seçtiğiniz fotoğraflar burada görünecek.",
+    "restore_one": "{{count}} dosyayı geri al",
+    "restore_other": "{{count}} dosyayı geri al",
+    "restored_one": "{{count}} dosya geri alındı",
+    "restored_other": "{{count}} dosya geri alındı",
+    "deleteAll_one": "{{count}} dosyayı sil ({{size}})",
+    "deleteAll_other": "{{count}} dosyayı sil ({{size}})",
+    "confirmTitle_one": "{{count}} dosya silinsin mi?",
+    "confirmTitle_other": "{{count}} dosya silinsin mi?",
+    "confirmBodyIos": "{{size}}, Fotoğraflar uygulamasındaki Son Silinenler'e taşınacak. iOS sizden onay isteyecek.",
+    "confirmBodyAndroid": "{{size}} galerinizden silinecek. Telefonunuz onay isteyebilir.",
+    "confirmAction": "Sil",
+    "cancelled": "Silme iptal edildi. Hiçbir şey silinmedi.",
+    "partial_one": "{{count}} dosya silinemedi ve çöp kutusunda kaldı.",
+    "partial_other": "{{count}} dosya silinemedi ve çöp kutusunda kaldı.",
+    "failed": "Dosyalar silinemedi. Lütfen tekrar deneyin.",
+    "freedTitle": "Yer açıldı!",
+    "freedBody_one": "{{count}} dosya silindi.",
+    "freedBody_other": "{{count}} dosya silindi.",
+    "freedA11y_one": "{{size}} yer açıldı, {{count}} dosya silindi",
+    "freedA11y_other": "{{size}} yer açıldı, {{count}} dosya silindi",
+    "iosRecentlyDeleted": "iPhone'da silinen fotoğraflar Fotoğraflar uygulamasındaki “Son Silinenler”e gider. Bu albümü boşalttığınızda ya da 30 gün sonra otomatik olarak yer açılır.",
+    "selectedItem": "seçildi"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "languageSystem": "Sistem dili",
+    "theme": "Tema",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "similarity": "Benzer fotoğraf hassasiyeti",
+    "similarityDescription": "Fotoğrafların aynı gruba girmesi için ne kadar benzemesi gerektiği.",
+    "similarityLow": "Düşük",
+    "similarityLowHint": "Yalnızca neredeyse aynı kareler",
+    "similarityMedium": "Orta",
+    "similarityMediumHint": "Önerilen",
+    "similarityHigh": "Yüksek",
+    "similarityHighHint": "Daha fazlasını bulur, farklı kareleri gruplayabilir",
+    "largeVideo": "Büyük video eşiği",
+    "largeVideoOption": "{{mb}} MB ve üzeri",
+    "library": "Galeri",
+    "rescan": "Galeriyi yeniden tara",
+    "rescanTitle": "Galeri yeniden taransın mı?",
+    "rescanBody": "Tüm fotoğraflar yeniden analiz edilecek. Bu birkaç dakika sürebilir.",
+    "rescanAction": "Yeniden tara",
+    "resetSwipes": "Kaydırma ilerlemesini sıfırla",
+    "resetSwipesTitle": "Kaydırma ilerlemesi sıfırlansın mı?",
+    "resetSwipesBody": "Tüm aylar yeniden gözden geçirilebilir hâle gelir. Çöp kutusu etkilenmez.",
+    "resetSwipesAction": "Sıfırla",
+    "about": "Hakkında",
+    "rateApp": "Uygulamayı değerlendir",
+    "version": "Tazala {{version}}",
+    "free": "Tazala ücretsizdir ve reklamlarla desteklenir. Fotoğraflarınız telefondan çıkmaz.",
+    "reminders": "Hatırlatıcılar",
+    "remindersDescription": "Tazala'yı iki haftadır açmadıysanız ve temizlenecek bir şey varsa sessiz bir hatırlatma. Cihazda oluşturulur, hiçbir veri gönderilmez.",
+    "remindersOff": "Kapalı",
+    "remindersBiweekly": "İki haftada bir",
+    "remindersDeniedTitle": "Bildirimler kapalı",
+    "remindersDeniedBody": "Hatırlatma almak için sistem ayarlarından Tazala bildirimlerine izin verin."
+  },
+  "privacy": {
+    "title": "Gizlilik politikası",
+    "updated": "Son güncelleme: Kasım 2026",
+    "summary": {
+      "title": "Kısaca",
+      "body": "Fotoğraf ve videolarınız yalnızca cihazınızda analiz edilir ve cihazdan asla çıkmaz. Tazala veri satmaz. Uygulamanın ücretsiz kalması için Google AdMob'un kişiselleştirilmemiş reklamları gösterilir."
+    },
+    "access": {
+      "title": "Fotoğraflara erişim",
+      "body": "Tazala benzer fotoğrafları, kopyaları, ekran görüntülerini, bulanık fotoğrafları ve büyük videoları bulmak için fotoğraf arşivinize erişim ister. Erişimi telefonunuzun ayarlarından istediğiniz zaman sınırlayabilir ya da kaldırabilirsiniz."
+    },
+    "processing": {
+      "title": "Analiz nasıl çalışır",
+      "body": "Uygulama fotoğraflarınızın küçük önizlemelerini okur ve teknik parmak izleri hesaplar (örneğin netlik puanı ve görüntü özeti/hash). Orijinal dosyalar kopyalanmaz ve değiştirilmez."
+    },
+    "storage": {
+      "title": "Neler saklanır",
+      "body": "Analiz sonuçları, seçimleriniz ve Tazala çöp kutusu uygulamanın içindeki yerel bir veritabanında tutulur. Uygulamayı kaldırdığınızda bunlar da silinir."
+    },
+    "network": {
+      "title": "İnternet, analiz araçları ve reklamlar",
+      "body": "Tazala interneti yalnızca reklam göstermek için kullanır. Dosyaları sildikten sonra uygulama Google AdMob'dan kısa bir reklam gösterebilir. Reklamlar kişiselleştirilmemiştir: ilgi alanlarınıza göre seçilmez ve sizi uygulamalar arasında izlemek için kullanılmaz. Reklam gösterebilmek için Google teknik cihaz verilerini alır (örneğin cihaz modeli, sistem sürümü, IP adresi ve reklam etkileşimleri); fotoğraflarınızı, videolarınızı ya da analiz sonuçlarınızı asla almaz. “iCloud'dan indir”e dokunduğunuzda iOS kendi videonuzu Fotoğraflar uygulaması üzerinden iCloud'dan indirir. Analiz aracı, çökme raporlaması ya da hesap yoktur."
+    },
+    "deletion": {
+      "title": "Fotoğrafları silme",
+      "body": "Fotoğraflar yalnızca uygulamada ve sistem penceresinde onay verdikten sonra silinir. iPhone'da silinen fotoğraflar 30 gün boyunca “Son Silinenler”de kalır."
+    },
+    "contact": {
+      "title": "İletişim",
+      "body": "Gizlilikle ilgili sorularınız varsa App Store ya da Google Play sayfası üzerinden geliştiriciyle iletişime geçin."
+    }
+  },
+  "benchmark": {
+    "title": "Performans testi"
+  },
+  "viewer": {
+    "position": "{{current}}/{{total}}",
+    "select": "Seç",
+    "selected": "Seçildi"
+  },
+  "mediaFilter": {
+    "a11y": "Dosya türü",
+    "all": "Tümü",
+    "photo": "Fotoğraflar",
+    "video": "Videolar",
+    "emptyTitle": "Burada bu türden dosya yok",
+    "emptyBody": "Başka bir filtre deneyin."
+  },
+  "video": {
+    "download": "iCloud'dan indir · {{size}}",
+    "downloadHint": "Video, Fotoğraflar uygulaması tarafından iCloud'dan indirilir. Mobil veri kullanılabilir.",
+    "downloading": "iCloud'dan indiriliyor… %{{percent}}",
+    "cancel": "İndirmeyi iptal et",
+    "failed": "Bu video oynatılamıyor"
+  },
+  "share": {
+    "action": "Sonucu paylaş",
+    "dialogTitle": "Sonucu paylaş",
+    "cardTitle": "Telefonumda açılan yer",
+    "cardBody": "Kopyalar, bulanık kareler ve eski ekran görüntüleri birkaç dakikada temizlendi",
+    "message": "Tazala ile telefonumda {{size}} yer açtım. Fotoğraflar telefondan çıkmıyor."
+  },
+  "reminders": {
+    "title": "Galerinizi toparlama zamanı",
+    "screenshotsBody_one": "{{formatted}} ekran görüntüsü {{size}} yer kaplıyor. Birkaç dakikada gözden geçirin.",
+    "screenshotsBody_other": "{{formatted}} ekran görüntüsü {{size}} yer kaplıyor. Birkaç dakikada gözden geçirin.",
+    "cleanableBody": "Kopyalar, benzer kareler ve ekran görüntüleri: yaklaşık {{size}} yer açılabilir.",
+    "channel": "Temizlik hatırlatıcıları"
+  }
+}

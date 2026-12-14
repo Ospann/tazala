@@ -1,0 +1,338 @@
+{
+  "_needsNativeReview": ["*"],
+  "common": {
+    "back": "Orqaga",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "next": "Keyingi",
+    "retry": "Qayta urinish",
+    "great": "Ajoyib",
+    "errorTitle": "Nimadir xato ketdi",
+    "errorBody": "Maʼlumotlarni yuklab boʻlmadi. Qayta urinib koʻring.",
+    "select": "Tanlash",
+    "done": "Tayyor"
+  },
+  "units": {
+    "b": "B",
+    "kb": "KB",
+    "mb": "MB",
+    "gb": "GB"
+  },
+  "onboarding": {
+    "intro": {
+      "title": "Bir necha daqiqada joy boʻshating",
+      "body": "Tazala oʻxshash suratlar, dublikatlar, skrinshotlar, xira suratlar va katta videolarni topadi — galereyangizni tez saralaysiz."
+    },
+    "privacy": {
+      "title": "Suratlaringiz telefondan chiqmaydi",
+      "body": "Barcha tahlil shu qurilmada bajariladi. Tazala’ning serverlari va akkauntlari yoʻq, suratlaringiz va videolaringiz hech qayerga yuklanmaydi."
+    },
+    "access": {
+      "title": "Galereyaga ruxsat",
+      "body": "Suratlar va videolarni tahlil qilish uchun Tazala’ga ularga ruxsat kerak. Tasdiqlamaguningizcha hech narsa oʻchirilmaydi."
+    },
+    "continueWithout": "Ruxsatsiz davom etish",
+    "pageOf": "{{page}}-sahifa, jami {{total}}"
+  },
+  "permission": {
+    "deniedTitle": "Suratlarga ruxsat yoʻq",
+    "deniedBody": "Tazala galereyangizni koʻra olmaydi. Tozalashni boshlash uchun Sozlamalarda suratlar va videolarga ruxsat bering.",
+    "openSettings": "Sozlamalarni ochish",
+    "limitedTitle": "Faqat tanlangan suratlarga ruxsat",
+    "limitedBody": "Tazala faqat siz tanlagan suratlarni koʻradi, shuning uchun natijalar toʻliq boʻlmaydi. Koʻproq surat tanlang yoki toʻliq ruxsat bering.",
+    "changeSelection": "Tanlovni oʻzgartirish",
+    "allowFull": "Toʻliq ruxsat berish"
+  },
+  "dashboard": {
+    "freedTitle": "Tazala bilan boʻshatildi",
+    "freedA11y": "Tazala bilan boʻshatildi: {{size}}",
+    "deletedCount_one": "{{formatted}} ta fayl oʻchirildi",
+    "deletedCount_other": "{{formatted}} ta fayl oʻchirildi",
+    "photos_one": "surat",
+    "photos_other": "surat",
+    "videos_one": "video",
+    "videos_other": "video",
+    "occupied": "band",
+    "swipe": "Svayp bilan saralash",
+    "categoriesTitle": "Nimani tozalash mumkin",
+    "analyzing": "Tahlil qilinmoqda…",
+    "nothingFound": "Hech narsa topilmadi",
+    "groupCount_one": "{{count}} ta guruh · {{items}} ta ortiqcha",
+    "groupCount_other": "{{count}} ta guruh · {{items}} ta ortiqcha",
+    "itemCount_one": "{{count}} ta fayl",
+    "itemCount_other": "{{count}} ta fayl",
+    "cloudOnly_one": "{{count}} ta surat faqat iCloud’da saqlangan va tahlil qilinmadi.",
+    "cloudOnly_other": "{{count}} ta surat faqat iCloud’da saqlangan va tahlil qilinmadi.",
+    "storageTitle": "Telefon xotirasi",
+    "storageUsed": "{{total}} dan {{used}} band",
+    "storageFree": "{{size}} boʻsh",
+    "storageMedia": "suratlar va videolar {{size}}",
+    "quickClean": "Tez tozalash · {{size}}",
+    "quickCleanHint_one": "Savatga oʻtkazishdan oldin {{count}} ta ortiqcha nusxani tekshiring",
+    "quickCleanHint_other": "Savatga oʻtkazishdan oldin {{count}} ta ortiqcha nusxani tekshiring"
+  },
+  "scan": {
+    "title": "Galereya tahlil qilinmoqda",
+    "paused": "Tahlil toʻxtatib turildi",
+    "syncing_one": "Galereya oʻqilmoqda: {{formatted}} ta fayl",
+    "syncing_other": "Galereya oʻqilmoqda: {{formatted}} ta fayl",
+    "analyzing": "{{total}} ta suratdan {{processed}} tasi tahlil qilindi",
+    "grouping": "Oʻxshash suratlar qidirilmoqda…",
+    "pause": "Pauza",
+    "resume": "Davom ettirish",
+    "errorTitle": "Tahlil toʻxtadi",
+    "errorBody": "Galereyani tahlil qilishda xatolik yuz berdi. Hozirgacha topilgan natijalar saqlandi."
+  },
+  "categories": {
+    "similar": {
+      "title": "Oʻxshash suratlar",
+      "description": "Bir necha daqiqa ichida olingan suratlar seriyasi. Har bir guruhda eng yaxshi surat qoladi, qolganlari oʻchirish uchun belgilanadi. Suratni toʻliq ekranda koʻrish va solishtirish uchun ustiga bosing, tanlovni oʻzgartirish uchun doirachaga bosing.",
+      "empty": "Oʻxshash suratlar seriyasi topilmadi."
+    },
+    "duplicates": {
+      "title": "Dublikatlar",
+      "description": "Bitta suratning bir xil nusxalari. Har bir guruhda bitta nusxa qoladi. Suratni toʻliq ekranda koʻrish uchun ustiga bosing, tanlovni oʻzgartirish uchun doirachaga bosing.",
+      "empty": "Dublikatlar topilmadi."
+    },
+    "screenshots": {
+      "title": "Skrinshotlar",
+      "description": "Skrinshotlar, avval yangilari. Endi kerak boʻlmaganlarini belgilang.",
+      "empty": "Skrinshotlar topilmadi."
+    },
+    "blurry": {
+      "title": "Xira",
+      "description": "Fokusdan chiqqan yoki silkinib qolgan suratlar, avval eng xiralari.",
+      "empty": "Xira suratlar topilmadi."
+    },
+    "videos": {
+      "title": "Katta videolar",
+      "description": "Belgilangan chegaradan katta videolar, avval eng kattalari. Chegarani Sozlamalarda oʻzgartirish mumkin.",
+      "empty": "Katta videolar topilmadi."
+    },
+    "quick": {
+      "title": "Tez tozalash",
+      "description": "Aniq dublikatlar va oʻxshash suratlar bir joyda. Har bir guruhda eng yaxshi surat qoladi, qolganlari belgilanadi. Belgilarni tekshiring va ularni Tazala savatiga oʻtkazing — savatda tasdiqlamaguningizcha hech narsa oʻchirilmaydi.",
+      "empty": "Dublikatlar va oʻxshash suratlar topilmadi."
+    },
+    "oldScreenshots": {
+      "title": "Eski skrinshotlar",
+      "description": "30 kundan eski skrinshotlar, avval eng eskilari. Ularning aksariyati endi kerak emas.",
+      "empty": "30 kundan eski skrinshotlar yoʻq."
+    },
+    "recordings": {
+      "title": "Ekran yozuvlari",
+      "description": "Ekran yozuvlari, avval eng kattalari. Ular koʻpincha koʻp joy egallaydi.",
+      "empty": "Ekran yozuvlari topilmadi."
+    },
+    "messengers": {
+      "title": "Messenjerlardan",
+      "description": "WhatsApp va Telegram saqlagan suratlar va videolar, avval yangilari. Odatda bu yerga memlar, yuborilgan rasmlar va cheklar tushadi.",
+      "empty": "WhatsApp yoki Telegram fayllari topilmadi."
+    }
+  },
+  "category": {
+    "groupsSubtitle_one": "{{formatted}} ta guruh",
+    "groupsSubtitle_other": "{{formatted}} ta guruh",
+    "itemsSubtitle_one": "{{formatted}} ta fayl",
+    "itemsSubtitle_other": "{{formatted}} ta fayl",
+    "itemA11y": "{{date}}, {{size}}, {{state}}",
+    "moved_one": "{{count}} ta fayl Tazala savatiga oʻtkazildi",
+    "moved_other": "{{count}} ta fayl Tazala savatiga oʻtkazildi",
+    "emptyTitle": "Bu yer toza",
+    "scanningTitle": "Tahlil davom etmoqda",
+    "scanningBody": "Tahlil tugagach, natijalar shu yerda paydo boʻladi."
+  },
+  "groups": {
+    "best": "Eng yaxshi",
+    "keep": "qoldirish",
+    "markedForTrash": "oʻchirish uchun belgilangan",
+    "notSelected": "tanlanmagan",
+    "summary_one": "{{count}} ta surat · {{size}} boʻshaydi",
+    "summary_other": "{{count}} ta surat · {{size}} boʻshaydi",
+    "itemA11y": "Surat {{index}}/{{total}}. {{best}} {{state}}",
+    "toggleA11y": "Oʻchirish uchun belgilash"
+  },
+  "selection": {
+    "summary_one": "{{count}} ta tanlandi · {{size}}",
+    "summary_other": "{{count}} ta tanlandi · {{size}}",
+    "selectAll": "Hammasini tanlash",
+    "clear": "Tanlovni bekor qilish",
+    "moveToTrash_one": "Tazala savatiga: {{count}}",
+    "moveToTrash_other": "Tazala savatiga: {{count}}"
+  },
+  "swipe": {
+    "title": "Svayp bilan saralash",
+    "chooseMonth": "Oyni tanlang",
+    "randomHint": "Butun galereyadan tasodifiy toʻplam",
+    "monthLabel_one": "{{month}} · {{formatted}} ta fayl",
+    "monthLabel_other": "{{month}} · {{formatted}} ta fayl",
+    "monthDone": "Saralangan",
+    "monthProgress": "{{total}} tadan {{reviewed}} tasi saralandi",
+    "emptyTitle": "Hozircha boʻsh",
+    "emptyBody": "Galereya tahlil qilingach, suratlar va videolar shu yerda paydo boʻladi.",
+    "position": "{{current}} / {{total}}",
+    "keep": "Qoldirish",
+    "toTrash": "Oʻchirish",
+    "undo": "Ortga qaytarish",
+    "keepHint": "Faylni qoldiradi va keyingisini koʻrsatadi",
+    "trashHint": "Faylni Tazala savatiga oʻtkazadi",
+    "cardHint": "Chapga suring — oʻchirish, oʻngga — qoldirish yoki pastdagi tugmalardan foydalaning",
+    "cardA11y": "{{date}} sanadagi surat, {{size}}",
+    "gestureHint": "← oʻchirish   ·   qoldirish →",
+    "allDoneTitle": "Allaqachon saralangan",
+    "allDoneBody": "Bu yerdagi barcha suratlar va videolarni koʻrib chiqdingiz.",
+    "finishedTitle": "Tayyor!",
+    "finishedBody_one": "{{count}} ta fayl ({{size}}) Tazala savatida. Tasdiqlamaguningizcha hech narsa oʻchirilmaydi.",
+    "finishedBody_other": "{{count}} ta fayl ({{size}}) Tazala savatida. Tasdiqlamaguningizcha hech narsa oʻchirilmaydi.",
+    "otherMonths": "Boshqa oylar",
+    "cardVideoA11y": "{{date}} sanadagi video, {{duration}}, {{size}}",
+    "mute": "Ovozni oʻchirish",
+    "unmute": "Ovozni yoqish",
+    "random_all": "Tasodifiy suratlar va videolar",
+    "random_photo": "Tasodifiy suratlar",
+    "random_video": "Tasodifiy videolar",
+    "largestTitle": "Avval eng kattalari",
+    "largestHint": "Saralanmagan eng ogʻir 200 ta fayl",
+    "onThisDayTitle": "Shu kuni",
+    "onThisDayHint_one": "Oʻtgan yillarda shu sanada olingan {{formatted}} ta fayl",
+    "onThisDayHint_other": "Oʻtgan yillarda shu sanada olingan {{formatted}} ta fayl"
+  },
+  "trash": {
+    "title": "Tazala savati",
+    "open": "Savatni ochish",
+    "openWithCount_one": "Tazala savati, {{count}} ta fayl",
+    "openWithCount_other": "Tazala savati, {{count}} ta fayl",
+    "description": "Bu yerda hali hech narsa oʻchirilmagan. Suratni koʻrish uchun ustiga bosing. Ayrim fayllarni qaytarish yoki oʻchirish uchun «Tanlash»ni bosing yoki hammasini birdaniga oʻchiring.",
+    "emptyTitle": "Savat boʻsh",
+    "emptyBody": "Kategoriyalarda yoki svayp rejimida tanlagan suratlaringiz shu yerda paydo boʻladi.",
+    "restore_one": "{{count}} ta faylni qaytarish",
+    "restore_other": "{{count}} ta faylni qaytarish",
+    "restored_one": "{{count}} ta fayl qaytarildi",
+    "restored_other": "{{count}} ta fayl qaytarildi",
+    "deleteAll_one": "{{count}} ta faylni oʻchirish ({{size}})",
+    "deleteAll_other": "{{count}} ta faylni oʻchirish ({{size}})",
+    "confirmTitle_one": "{{count}} ta fayl oʻchirilsinmi?",
+    "confirmTitle_other": "{{count}} ta fayl oʻchirilsinmi?",
+    "confirmBodyIos": "{{size}} «Foto» ilovasidagi «Yaqinda oʻchirilganlar»ga oʻtkaziladi. iOS tasdiqlashni soʻraydi.",
+    "confirmBodyAndroid": "{{size}} galereyadan oʻchiriladi. Telefon tasdiqlashni soʻrashi mumkin.",
+    "confirmAction": "Oʻchirish",
+    "cancelled": "Oʻchirish bekor qilindi. Hech narsa oʻchirilmadi.",
+    "partial_one": "{{count}} ta faylni oʻchirib boʻlmadi, u savatda qoldi.",
+    "partial_other": "{{count}} ta faylni oʻchirib boʻlmadi, ular savatda qoldi.",
+    "failed": "Fayllarni oʻchirib boʻlmadi. Qayta urinib koʻring.",
+    "freedTitle": "Joy boʻshatildi!",
+    "freedBody_one": "{{count}} ta fayl oʻchirildi.",
+    "freedBody_other": "{{count}} ta fayl oʻchirildi.",
+    "freedA11y_one": "{{size}} boʻshatildi, {{count}} ta fayl oʻchirildi",
+    "freedA11y_other": "{{size}} boʻshatildi, {{count}} ta fayl oʻchirildi",
+    "iosRecentlyDeleted": "iPhone’da oʻchirilgan suratlar «Foto» ilovasidagi «Yaqinda oʻchirilganlar»ga tushadi. Bu albomni tozalaganingizdan keyin yoki 30 kundan soʻng avtomatik ravishda joy boʻshaydi.",
+    "selectedItem": "tanlangan"
+  },
+  "settings": {
+    "title": "Sozlamalar",
+    "language": "Til",
+    "languageSystem": "Tizim tili",
+    "theme": "Mavzu",
+    "themeSystem": "Tizimdagidek",
+    "themeLight": "Yorugʻ",
+    "themeDark": "Qorongʻi",
+    "similarity": "Oʻxshash suratlarni topish sezgirligi",
+    "similarityDescription": "Bir guruhga tushishi uchun suratlar qanchalik oʻxshash boʻlishi kerak.",
+    "similarityLow": "Past",
+    "similarityLowHint": "Faqat deyarli bir xil suratlar",
+    "similarityMedium": "Oʻrtacha",
+    "similarityMediumHint": "Tavsiya etiladi",
+    "similarityHigh": "Yuqori",
+    "similarityHighHint": "Koʻproq topadi, turli suratlarni birlashtirishi mumkin",
+    "largeVideo": "Katta video chegarasi",
+    "largeVideoOption": "{{mb}} MB dan",
+    "library": "Galereya",
+    "rescan": "Galereyani qayta skanerlash",
+    "rescanTitle": "Galereya qayta skanerlansinmi?",
+    "rescanBody": "Barcha suratlar qaytadan tahlil qilinadi. Bu bir necha daqiqa olishi mumkin.",
+    "rescanAction": "Qayta skanerlash",
+    "resetSwipes": "Svayp natijalarini tiklash",
+    "resetSwipesTitle": "Svayp natijalari tiklansinmi?",
+    "resetSwipesBody": "Barcha oylar yana saralash uchun ochiladi. Savatga taʼsir qilmaydi.",
+    "resetSwipesAction": "Tiklash",
+    "about": "Ilova haqida",
+    "rateApp": "Ilovani baholash",
+    "version": "Tazala {{version}}",
+    "free": "Tazala bepul va reklama hisobiga ishlaydi. Suratlaringiz telefondan chiqmaydi.",
+    "reminders": "Eslatmalar",
+    "remindersDescription": "Agar Tazala’ni ikki hafta ochmagan boʻlsangiz va tozalash uchun nimadir boʻlsa, sokin eslatma. Qurilmada yaratiladi, hech qanday maʼlumot yuborilmaydi.",
+    "remindersOff": "Oʻchiq",
+    "remindersBiweekly": "Har ikki haftada",
+    "remindersDeniedTitle": "Bildirishnomalar oʻchiq",
+    "remindersDeniedBody": "Eslatmalarni olish uchun tizim sozlamalarida Tazala’ga bildirishnomalarni ruxsat bering."
+  },
+  "privacy": {
+    "title": "Maxfiylik siyosati",
+    "updated": "Oxirgi yangilanish: 2026-yil noyabr",
+    "summary": {
+      "title": "Qisqacha",
+      "body": "Suratlaringiz va videolaringiz faqat qurilmangizda tahlil qilinadi va undan hech qachon chiqmaydi. Tazala maʼlumotlarni sotmaydi. Ilova bepul qolishi uchun unda Google AdMob’ning shaxsiylashtirilmagan reklamasi koʻrsatiladi."
+    },
+    "access": {
+      "title": "Suratlarga ruxsat",
+      "body": "Tazala oʻxshash suratlar, dublikatlar, skrinshotlar, xira suratlar va katta videolarni topish uchun galereyangizga ruxsat soʻraydi. Ruxsatni istalgan vaqtda telefon sozlamalarida cheklashingiz yoki bekor qilishingiz mumkin."
+    },
+    "processing": {
+      "title": "Tahlil qanday ishlaydi",
+      "body": "Ilova suratlaringizning kichik nusxalarini oʻqiydi va texnik izlarni hisoblaydi (masalan, aniqlik bahosi va tasvir xeshi). Asl fayllar nusxalanmaydi va oʻzgartirilmaydi."
+    },
+    "storage": {
+      "title": "Nima saqlanadi",
+      "body": "Tahlil natijalari, tanlovlaringiz va Tazala savati ilova ichidagi mahalliy maʼlumotlar bazasida saqlanadi. Ilovani oʻchirganingizda ular ham oʻchiriladi."
+    },
+    "network": {
+      "title": "Internet, analitika va reklama",
+      "body": "Tazala internetdan faqat reklama koʻrsatish uchun foydalanadi. Fayllarni oʻchirganingizdan keyin ilova Google AdMob’ning qisqa reklamasini koʻrsatishi mumkin. Reklama shaxsiylashtirilmagan: u qiziqishlaringizga qarab tanlanmaydi va sizni boshqa ilovalarda kuzatish uchun ishlatilmaydi. Reklama koʻrsatish uchun Google qurilmaning texnik maʼlumotlarini oladi (masalan, qurilma modeli, tizim versiyasi, IP-manzil va reklama bilan amallar) — lekin hech qachon suratlaringiz, videolaringiz yoki tahlil natijalarini emas. «iCloud’dan yuklab olish» tugmasini bosganingizda iOS oʻzingizning videongizni «Foto» ilovasi orqali iCloud’dan yuklab oladi. Analitika, nosozlik hisobotlari va akkauntlar yoʻq."
+    },
+    "deletion": {
+      "title": "Suratlarni oʻchirish",
+      "body": "Suratlar faqat ilovada va tizim oynasida tasdiqlaganingizdan keyin oʻchiriladi. iPhone’da oʻchirilgan suratlar 30 kun davomida «Yaqinda oʻchirilganlar»da saqlanadi."
+    },
+    "contact": {
+      "title": "Aloqa",
+      "body": "Maxfiylik boʻyicha savollaringiz boʻlsa, App Store yoki Google Play’dagi ilova sahifasi orqali dasturchi bilan bogʻlaning."
+    }
+  },
+  "benchmark": {
+    "title": "Benchmark"
+  },
+  "viewer": {
+    "position": "{{current}} / {{total}}",
+    "select": "Tanlash",
+    "selected": "Tanlandi"
+  },
+  "mediaFilter": {
+    "a11y": "Fayl turi",
+    "all": "Hammasi",
+    "photo": "Suratlar",
+    "video": "Videolar",
+    "emptyTitle": "Bu yerda bunday fayllar yoʻq",
+    "emptyBody": "Boshqa filtrni tanlang."
+  },
+  "video": {
+    "download": "iCloud’dan yuklab olish · {{size}}",
+    "downloadHint": "Video «Foto» ilovasi orqali iCloud’dan yuklab olinadi. Mobil internet sarflanishi mumkin.",
+    "downloading": "iCloud’dan yuklanmoqda… {{percent}}%",
+    "cancel": "Yuklashni bekor qilish",
+    "failed": "Bu videoni ijro etib boʻlmadi"
+  },
+  "share": {
+    "action": "Natijani ulashish",
+    "dialogTitle": "Natijani ulashish",
+    "cardTitle": "Telefonimda boʻshatildi",
+    "cardBody": "Dublikatlar, xira suratlar va eski skrinshotlar bir necha daqiqada tozalandi",
+    "message": "Tazala bilan telefonimda {{size}} boʻshatildi. Suratlar telefondan chiqmaydi."
+  },
+  "reminders": {
+    "title": "Galereyani tartibga keltirish vaqti",
+    "screenshotsBody_one": "{{formatted}} ta skrinshot {{size}} joy egallab turibdi. Uni bir-ikki daqiqada saralang.",
+    "screenshotsBody_other": "{{formatted}} ta skrinshot {{size}} joy egallab turibdi. Ularni bir-ikki daqiqada saralang.",
+    "cleanableBody": "Dublikatlar, oʻxshash suratlar va skrinshotlar: taxminan {{size}} boʻshatish mumkin.",
+    "channel": "Tozalash eslatmalari"
+  }
+}

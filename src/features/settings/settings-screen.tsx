@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { Alert, View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
 import type { SimilarityLevel } from 'tazala-scanner';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +11,7 @@ import { Screen } from '@/components/screen';
 import { LARGE_VIDEO_OPTIONS_MB } from '@/config';
 import { getDatabase } from '@/db/database';
 import { resetSwipeDecisions } from '@/db/swipe-repository';
+import { requestReminderPermission } from '@/features/reminders/reminders';
 import { openStorePage } from '@/features/review/store-review';
 import { regroup, runScan } from '@/features/scan/scan-service';
 import { useLibraryStore } from '@/stores/library-store';
@@ -39,6 +40,21 @@ export function SettingsScreen() {
   const setVideoThreshold = async (value: LargeVideoMb) => {
     await settings.update('largeVideoMb', value);
     await useLibraryStore.getState().refresh();
+  };
+
+  const setReminders = async (value: 'off' | 'biweekly') => {
+    if (value === 'off') {
+      await settings.update('remindersEnabled', false);
+      return;
+    }
+    if (await requestReminderPermission()) {
+      await settings.update('remindersEnabled', true);
+      return;
+    }
+    Alert.alert(t('settings.remindersDeniedTitle'), t('settings.remindersDeniedBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('permission.openSettings'), onPress: () => void Linking.openSettings() },
+    ]);
   };
 
   const confirmRescan = () => {
@@ -83,6 +99,10 @@ export function SettingsScreen() {
               { value: 'ru', label: 'Русский' },
               { value: 'kk', label: 'Қазақша' },
               { value: 'en', label: 'English' },
+              { value: 'uz', label: 'Oʻzbekcha' },
+              { value: 'ky', label: 'Кыргызча' },
+              { value: 'tr', label: 'Türkçe' },
+              { value: 'uk', label: 'Українська' },
             ]}
           />
           <OptionGroup<ThemePreference>
@@ -126,6 +146,16 @@ export function SettingsScreen() {
               value: mb,
               label: t('settings.largeVideoOption', { mb }),
             }))}
+          />
+          <OptionGroup<'off' | 'biweekly'>
+            title={t('settings.reminders')}
+            description={t('settings.remindersDescription')}
+            value={settings.remindersEnabled ? 'biweekly' : 'off'}
+            onChange={(value) => void setReminders(value)}
+            options={[
+              { value: 'off', label: t('settings.remindersOff') },
+              { value: 'biweekly', label: t('settings.remindersBiweekly') },
+            ]}
           />
           <View style={styles.section}>
             <AppText variant="label" tone="secondary" accessibilityRole="header">

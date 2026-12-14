@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { I18nextProvider } from 'react-i18next';
 
 import { useLibraryAutoScan } from '@/features/app/use-library-auto-scan';
+import { useReminderScheduler } from '@/features/reminders/use-reminder-scheduler';
 import i18n, { applyLanguage, initI18n } from '@/i18n';
 import { usePermissionStore } from '@/stores/permission-store';
 import { useSettingsStore } from '@/stores/settings-store';
@@ -18,6 +19,7 @@ function AppStack() {
   const theme = useTheme();
   const language = useSettingsStore((state) => state.language);
   useLibraryAutoScan();
+  useReminderScheduler();
 
   useEffect(() => {
     void applyLanguage(language);

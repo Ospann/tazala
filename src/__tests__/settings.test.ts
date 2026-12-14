@@ -16,6 +16,7 @@ describe('parseSettings', () => {
         similarityLevel: 'high',
         largeVideoMb: '200',
         swipeMediaFilter: 'video',
+        remindersEnabled: 'true',
         onboardingCompleted: 'true',
       }),
     ).toEqual({
@@ -24,6 +25,7 @@ describe('parseSettings', () => {
       similarityLevel: 'high',
       largeVideoMb: 200,
       swipeMediaFilter: 'video',
+      remindersEnabled: true,
       onboardingCompleted: true,
     });
   });

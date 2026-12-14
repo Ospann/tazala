@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Tazala",
+    "NSPhotoLibraryUsageDescription": "Tazala аналізує ваші фото й відео на цьому пристрої, щоб знайти дублікати, схожі знімки та великі файли. Нічого не завантажується."
+  },
+  "android": {
+    "app_name": "Tazala"
+  }
+}

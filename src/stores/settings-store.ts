@@ -6,7 +6,8 @@ import { getDatabase } from '@/db/database';
 import { readAll, writeValue } from '@/db/key-value-repository';
 import { MEDIA_FILTERS, type MediaFilter } from '@/db/media-item';
 
-export type LanguagePreference = 'system' | 'ru' | 'kk' | 'en';
+export const LANGUAGE_PREFERENCES = ['system', 'ru', 'kk', 'en', 'uz', 'ky', 'tr', 'uk'] as const;
+export type LanguagePreference = (typeof LANGUAGE_PREFERENCES)[number];
 export type ThemePreference = 'system' | 'light' | 'dark';
 export type LargeVideoMb = (typeof LARGE_VIDEO_OPTIONS_MB)[number];
 
@@ -16,6 +17,7 @@ export interface Settings {
   similarityLevel: SimilarityLevel;
   largeVideoMb: LargeVideoMb;
   swipeMediaFilter: MediaFilter;
+  remindersEnabled: boolean;
   onboardingCompleted: boolean;
 }
 
@@ -31,6 +33,7 @@ export const defaultSettings: Settings = {
   similarityLevel: 'medium',
   largeVideoMb: DEFAULT_LARGE_VIDEO_MB,
   swipeMediaFilter: 'all',
+  remindersEnabled: false,
   onboardingCompleted: false,
 };
 
@@ -40,7 +43,7 @@ function oneOf<T extends string | number>(value: unknown, allowed: readonly T[],
 
 export function parseSettings(raw: Record<string, string>): Settings {
   return {
-    language: oneOf(raw.language, ['system', 'ru', 'kk', 'en'] as const, defaultSettings.language),
+    language: oneOf(raw.language, LANGUAGE_PREFERENCES, defaultSettings.language),
     theme: oneOf(raw.theme, ['system', 'light', 'dark'] as const, defaultSettings.theme),
     similarityLevel: oneOf(
       raw.similarityLevel,
@@ -49,6 +52,7 @@ export function parseSettings(raw: Record<string, string>): Settings {
     ),
     largeVideoMb: oneOf(raw.largeVideoMb, LARGE_VIDEO_OPTIONS_MB, defaultSettings.largeVideoMb),
     swipeMediaFilter: oneOf(raw.swipeMediaFilter, MEDIA_FILTERS, defaultSettings.swipeMediaFilter),
+    remindersEnabled: raw.remindersEnabled === 'true',
     onboardingCompleted: raw.onboardingCompleted === 'true',
   };
 }

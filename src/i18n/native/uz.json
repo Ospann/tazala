@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Tazala",
+    "NSPhotoLibraryUsageDescription": "Tazala dublikatlar, oʻxshash suratlar va katta fayllarni topish uchun suratlaringiz va videolaringizni shu qurilmada tahlil qiladi. Hech narsa yuklanmaydi."
+  },
+  "android": {
+    "app_name": "Tazala"
+  }
+}

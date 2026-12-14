@@ -1,0 +1,9 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Tazala",
+    "NSPhotoLibraryUsageDescription": "Tazala, kopyaları, benzer kareleri ve büyük dosyaları bulmak için fotoğraf ve videolarınızı bu cihazda analiz eder. Hiçbir şey yüklenmez."
+  },
+  "android": {
+    "app_name": "Tazala"
+  }
+}

@@ -23,7 +23,7 @@
 | Do you provide a way for users to request that their data is deleted? | Нет: данные, нужные для рекламы, обрабатывает Google; локальные данные удаляются вместе с приложением                                                                                                                                       |
 | Contains ads                                                          | **Yes**                                                                                                                                                                                                                                     |
 
-Обоснование: фото и видео обрабатываются только на устройстве, результаты хранятся в локальной SQLite. Сеть нужна только Google Mobile Ads SDK; запросы — только неперсонализированная реклама. Окно оценки (`expo-store-review`) показывают StoreKit / приложение Google Play: отзыв уходит в стор от имени аккаунта пользователя, приложение его не видит и данных не передаёт, поэтому в декларации его не указываем. Перед заполнением сверить с актуальной инструкцией Google «Google Mobile Ads SDK — Data disclosure».
+Обоснование: фото и видео обрабатываются только на устройстве, результаты хранятся в локальной SQLite. Сеть нужна только Google Mobile Ads SDK; запросы — только неперсонализированная реклама. Окно оценки (`expo-store-review`) показывают StoreKit / приложение Google Play: отзыв уходит в стор от имени аккаунта пользователя, приложение его не видит и данных не передаёт, поэтому в декларации его не указываем. Напоминания (`expo-notifications`) — только локальные уведомления, создаются на устройстве; push-токен не запрашивается, Firebase не настроен (нет `google-services.json`), данные не передаются. Перед заполнением сверить с актуальной инструкцией Google «Google Mobile Ads SDK — Data disclosure».
 
 ### Photo and Video Permissions (обязательная декларация Google Play)
 
@@ -37,7 +37,7 @@ Google Play разрешает `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` толь
 
 ## Разрешения (итоговый список)
 
-**iOS:** `NSPhotoLibraryUsageDescription` (полный доступ на чтение/запись к медиатеке; локализовано ru/kk/en).
+**iOS:** `NSPhotoLibraryUsageDescription` (полный доступ на чтение/запись к медиатеке; локализовано ru/kk/en). Разрешение на уведомления запрашивается только при включении напоминаний; entitlement `aps-environment` удалён в `app.config.ts` (push не используется).
 
 **Android (release):**
 
@@ -46,5 +46,6 @@ Google Play разрешает `READ_MEDIA_IMAGES` / `READ_MEDIA_VIDEO` толь
 - `READ_EXTERNAL_STORAGE` (≤ API 32)
 - `WRITE_EXTERNAL_STORAGE` (≤ API 29, удаление на Android 8–10)
 - `VIBRATE` (хаптики)
+- `POST_NOTIFICATIONS` (API 33+, локальные напоминания; запрашивается только при включении в настройках)
 - `INTERNET`, `ACCESS_NETWORK_STATE`, `AD_ID` (Google Mobile Ads SDK)
 - Удалено в release: `SYSTEM_ALERT_WINDOW`; заблокированы: `RECORD_AUDIO`, `ACCESS_MEDIA_LOCATION`.
