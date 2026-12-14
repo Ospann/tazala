@@ -106,7 +106,14 @@ export function SwipeDeckScreen({ month }: { month: string }) {
     await undoDecision(db, last.item.id);
   };
 
-  const title = month === 'random' ? t(`swipe.random_${filter}`) : format.month(month);
+  const title =
+    month === 'random'
+      ? t(`swipe.random_${filter}`)
+      : month === 'largest'
+        ? t('swipe.largestTitle')
+        : month === 'on-this-day'
+          ? t('swipe.onThisDayTitle')
+          : format.month(month);
 
   if (!queue) {
     return (

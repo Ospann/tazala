@@ -83,6 +83,7 @@ Bundle ID / applicationId: `app.tazala` (вынести в конфиг, что�
 - **Скриншоты** — сетка с мультивыбором, сортировка по дате.
 - **Размытые** — сетка, отсортированная по степени размытости.
 - **Большие видео** — список, отсортированный по размеру, с длительностью и объёмом.
+- **Старые скриншоты** (старше 30 дней, сначала старые), **Записи экрана** (iOS — оригинальное имя файла `RPReplay*`, Android — папки `Screen recordings`/`ScreenRecorder`; сначала большие), **Из мессенджеров** (только Android: WhatsApp/Telegram по `BUCKET_DISPLAY_NAME`/`RELATIVE_PATH`). На дашборде эти карточки видны, только если в них что-то есть.
 - Действия: «Выбрать всё», «Снять выбор», «В корзину Tazala».
 - Сетки и список видео — как в «Фото» iOS: тап открывает полноэкранный просмотр, кнопка «Выбрать» в шапке включает режим выбора («Готово» — выход со сбросом). Зажатие с протягиванием выделяет диапазон и включает режим выбора, у краёв — автопрокрутка.
 - Единое правило по всему приложению: тап по фото/видео открывает полноэкранный просмотр. В группах похожих и дубликатов отметки видны всегда, их меняет тап по кружку-галочке; просмотр листается внутри группы.
@@ -91,7 +92,7 @@ Bundle ID / applicationId: `app.tazala` (вынести в конфиг, что�
 
 ### 4.4 Свайп-режим
 - Фильтр «Всё / Фото / Видео» над списком месяцев (запоминается в настройках `swipeMediaFilter`); счётчики месяцев и колода учитывают фильтр.
-- Выбор периода: по месяцам (например «Март 2024 · 412 фото») или «случайные».
+- Выбор периода: по месяцам (например «Март 2024 · 412 фото»), «случайные», «сначала самые большие» (200 неразобранных) и «в этот день» (этот день в прошлые годы; карточка видна, только если такие файлы есть).
 - В колоде фото и видео. Видео проигрывается по кругу, по умолчанию без звука (кнопка звука); видео только в iCloud показывается обложкой с кнопкой «Загрузить из iCloud · размер» (прогресс, отмена; при смахивании карточки загрузка отменяется).
 - Карточка фото на весь экран: свайп влево — в корзину, вправо — оставить. Свайп вверх («в избранное», опционально) не реализован: на Android 11+ каждое изменение избранного требует отдельного системного подтверждения.
 - Кнопка **«Отменить»** последнего действия.
@@ -186,6 +187,8 @@ interface AssetInfo {
   fileSizeEstimated: boolean;
   duration?: number;     // seconds, для видео
   isScreenshot: boolean;
+  isScreenRecording: boolean;
+  sourceApp: 'whatsapp' | 'telegram' | null;  // только Android
   isFavorite: boolean;
 }
 
@@ -286,7 +289,8 @@ onVideoDownloadProgress({ id, progress })              // 0…1
 
 ```sql
 assets (id PK, uri, media_type, created_at, modified_at, width, height, file_size,
-        file_size_estimated, duration, is_screenshot, is_favorite, seen_generation);
+        file_size_estimated, duration, is_screenshot, is_screen_recording, source_app,
+        is_favorite, seen_generation);
 analysis (asset_id PK → assets ON DELETE CASCADE, status, fingerprint TEXT (base64), fingerprint_kind,
           exact_hash, blur_score, analysis_version, analyzed_modified_at, analyzed_at);
 similar_groups (group_id, kind 'similar'|'duplicate', asset_id → assets, is_best, PK(kind, group_id, asset_id));

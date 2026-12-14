@@ -8,6 +8,8 @@ export type SimilarityLevel = 'low' | 'medium' | 'high';
 
 export type FingerprintKind = 'vision-v1' | 'dhash-v1';
 
+export type SourceApp = 'whatsapp' | 'telegram';
+
 export type AnalysisStatus = 'ok' | 'cloud-only' | 'failed';
 
 export interface PingResult {
@@ -28,6 +30,8 @@ export interface AssetInfo {
   fileSizeEstimated: boolean;
   duration?: number;
   isScreenshot: boolean;
+  isScreenRecording: boolean;
+  sourceApp: SourceApp | null;
   isFavorite: boolean;
 }
 

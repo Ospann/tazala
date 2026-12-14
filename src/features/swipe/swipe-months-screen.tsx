@@ -7,13 +7,13 @@ import { useTranslation } from 'react-i18next';
 import { AppText } from '@/components/app-text';
 import { EmptyState } from '@/components/empty-state';
 import { Header } from '@/components/header';
-import { Icon } from '@/components/icon';
+import { Icon, type IconName } from '@/components/icon';
 import { ProgressBar } from '@/components/progress-bar';
 import { Screen } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useMediaFilterSegments } from '@/components/use-media-filter-segments';
 import { getDatabase } from '@/db/database';
-import { getSwipeMonths, type SwipeMonth } from '@/db/swipe-repository';
+import { getOnThisDayCount, getSwipeMonths, type SwipeMonth } from '@/db/swipe-repository';
 import { useSettingsStore } from '@/stores/settings-store';
 import { createStyles, useTheme } from '@/theme/theme-provider';
 import { useFormat } from '@/utils/use-format';
@@ -28,6 +28,7 @@ export function SwipeMonthsScreen() {
   const { t } = useTranslation();
   const format = useFormat();
   const [months, setMonths] = useState<SwipeMonth[] | null>(null);
+  const [onThisDay, setOnThisDay] = useState(0);
   const filter = useSettingsStore((state) => state.swipeMediaFilter);
   const updateSetting = useSettingsStore((state) => state.update);
   const segments = useMediaFilterSegments();
@@ -36,9 +37,11 @@ export function SwipeMonthsScreen() {
     useCallback(() => {
       let active = true;
       void getDatabase()
-        .then((db) => getSwipeMonths(db, filter))
-        .then((result) => {
-          if (active) setMonths(result);
+        .then((db) => Promise.all([getSwipeMonths(db, filter), getOnThisDayCount(db, filter)]))
+        .then(([result, todayCount]) => {
+          if (!active) return;
+          setMonths(result);
+          setOnThisDay(todayCount);
         });
       return () => {
         active = false;
@@ -58,22 +61,41 @@ export function SwipeMonthsScreen() {
   );
 
   const header = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={t(`swipe.random_${filter}`)}
-      onPress={() => open('random')}
-      style={({ pressed }) => [styles.random, pressed && styles.pressed]}
-    >
-      <Icon name="shuffle" color="onPrimary" />
-      <View style={styles.flex}>
-        <AppText variant="bodyStrong" tone="onPrimary">
-          {t(`swipe.random_${filter}`)}
-        </AppText>
-        <AppText variant="caption" tone="onPrimary">
-          {t('swipe.randomHint')}
-        </AppText>
-      </View>
-    </Pressable>
+    <View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={t(`swipe.random_${filter}`)}
+        onPress={() => open('random')}
+        style={({ pressed }) => [styles.random, pressed && styles.pressed]}
+      >
+        <Icon name="shuffle" color="onPrimary" />
+        <View style={styles.flex}>
+          <AppText variant="bodyStrong" tone="onPrimary">
+            {t(`swipe.random_${filter}`)}
+          </AppText>
+          <AppText variant="caption" tone="onPrimary">
+            {t('swipe.randomHint')}
+          </AppText>
+        </View>
+      </Pressable>
+      <DeckRow
+        icon="resize-outline"
+        title={t('swipe.largestTitle')}
+        hint={t('swipe.largestHint')}
+        onPress={() => open('largest')}
+      />
+      {onThisDay > 0 ? (
+        <DeckRow
+          icon="calendar-outline"
+          title={t('swipe.onThisDayTitle')}
+          hint={t('swipe.onThisDayHint', {
+            count: onThisDay,
+            formatted: format.number(onThisDay),
+          })}
+          onPress={() => open('on-this-day')}
+        />
+      ) : null}
+    </View>
   );
 
   return (
@@ -123,6 +145,37 @@ export function SwipeMonthsScreen() {
         />
       )}
     </Screen>
+  );
+}
+
+function DeckRow({
+  icon,
+  title,
+  hint,
+  onPress,
+}: {
+  icon: IconName;
+  title: string;
+  hint: string;
+  onPress: () => void;
+}) {
+  const styles = useStyles();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${hint}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      <Icon name={icon} color="primary" />
+      <View style={styles.flex}>
+        <AppText variant="bodyStrong">{title}</AppText>
+        <AppText variant="caption" tone="secondary">
+          {hint}
+        </AppText>
+      </View>
+      <Icon name="chevron-forward" size={18} color="textTertiary" />
+    </Pressable>
   );
 }
 

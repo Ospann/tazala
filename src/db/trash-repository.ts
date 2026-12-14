@@ -1,16 +1,11 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import type { CategoryKind } from './categories-repository';
+
 import { chunk, insertRows, placeholders } from './database';
 import { MEDIA_ITEM_COLUMNS, toMediaItem, type MediaItem, type MediaItemRow } from './media-item';
 
-export type TrashSource =
-  | 'similar'
-  | 'duplicates'
-  | 'screenshots'
-  | 'blurry'
-  | 'videos'
-  | 'quick'
-  | 'swipe';
+export type TrashSource = CategoryKind | 'quick' | 'swipe';
 
 export async function addToTrash(
   db: SQLiteDatabase,

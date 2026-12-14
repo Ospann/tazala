@@ -15,11 +15,13 @@ export interface AssetRow {
   file_size_estimated: number;
   duration: number | null;
   is_screenshot: number;
+  is_screen_recording: number;
+  source_app: string | null;
   is_favorite: number;
 }
 
 const ASSET_COLUMNS =
-  'id, uri, media_type, created_at, modified_at, width, height, file_size, file_size_estimated, duration, is_screenshot, is_favorite, seen_generation';
+  'id, uri, media_type, created_at, modified_at, width, height, file_size, file_size_estimated, duration, is_screenshot, is_screen_recording, source_app, is_favorite, seen_generation';
 
 export async function upsertAssets(
   db: SQLiteDatabase,
@@ -38,13 +40,15 @@ export async function upsertAssets(
     asset.fileSizeEstimated ? 1 : 0,
     asset.duration ?? null,
     asset.isScreenshot ? 1 : 0,
+    asset.isScreenRecording ? 1 : 0,
+    asset.sourceApp ?? null,
     asset.isFavorite ? 1 : 0,
     generation,
   ]);
   await insertRows(
     db,
     `INSERT INTO assets (${ASSET_COLUMNS})`,
-    13,
+    15,
     rows,
     `ON CONFLICT(id) DO UPDATE SET
       uri = excluded.uri,
@@ -57,6 +61,8 @@ export async function upsertAssets(
       file_size_estimated = excluded.file_size_estimated,
       duration = excluded.duration,
       is_screenshot = excluded.is_screenshot,
+      is_screen_recording = excluded.is_screen_recording,
+      source_app = excluded.source_app,
       is_favorite = excluded.is_favorite,
       seen_generation = excluded.seen_generation`,
   );

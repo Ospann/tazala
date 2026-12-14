@@ -17,7 +17,7 @@ import { createStyles } from '@/theme/theme-provider';
 import { useFormat } from '@/utils/use-format';
 
 import { CategoryCard } from './category-card';
-import { categoryOrder } from './category-meta';
+import { analysisCategories, categoryOrder, optionalCategories } from './category-meta';
 import { FreedHero } from './freed-hero';
 import { LimitedAccessBanner, PermissionDenied } from './permission-notice';
 import { ScanCard } from './scan-card';
@@ -152,20 +152,24 @@ export function DashboardScreen() {
               {t('dashboard.categoriesTitle')}
             </AppText>
             {library.categories
-              ? categoryOrder.map((kind, index) => (
-                  <Animated.View
-                    key={kind}
-                    entering={FadeInDown.delay(220 + index * 70).duration(450)}
-                  >
-                    <CategoryCard
-                      summary={library.categories![kind]}
-                      pending={pending && kind !== 'screenshots' && kind !== 'videos'}
-                      onPress={() =>
-                        router.push({ pathname: '/category/[kind]', params: { kind } })
-                      }
-                    />
-                  </Animated.View>
-                ))
+              ? categoryOrder
+                  .filter(
+                    (kind) => !optionalCategories.has(kind) || library.categories![kind].count > 0,
+                  )
+                  .map((kind, index) => (
+                    <Animated.View
+                      key={kind}
+                      entering={FadeInDown.delay(220 + index * 70).duration(450)}
+                    >
+                      <CategoryCard
+                        summary={library.categories![kind]}
+                        pending={pending && analysisCategories.has(kind)}
+                        onPress={() =>
+                          router.push({ pathname: '/category/[kind]', params: { kind } })
+                        }
+                      />
+                    </Animated.View>
+                  ))
               : null}
           </View>
 

@@ -3,11 +3,24 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import type { GroupKind } from './groups-repository';
 import { MEDIA_ITEM_COLUMNS, toMediaItem, type MediaItem, type MediaItemRow } from './media-item';
 
-export type CategoryKind = 'similar' | 'duplicates' | 'screenshots' | 'blurry' | 'videos';
+export type CategoryKind =
+  | 'similar'
+  | 'duplicates'
+  | 'screenshots'
+  | 'oldScreenshots'
+  | 'blurry'
+  | 'videos'
+  | 'recordings'
+  | 'messengers';
+
+export type ListCategoryKind = Exclude<CategoryKind, 'similar' | 'duplicates'>;
+
+export const OLD_SCREENSHOT_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 export interface CategoryThresholds {
   blurThreshold: number;
   largeVideoBytes: number;
+  now: number;
 }
 
 export type CategoryScreenKind = CategoryKind | 'quick';
@@ -54,10 +67,16 @@ async function groupSummary(
   return { kind, groupCount: row?.groups ?? 0, count: row?.items ?? 0, bytes: row?.bytes ?? 0 };
 }
 
-function listCondition(kind: 'screenshots' | 'blurry' | 'videos'): string {
+function listCondition(kind: ListCategoryKind): string {
   switch (kind) {
     case 'screenshots':
       return "a.media_type = 'photo' AND a.is_screenshot = 1";
+    case 'oldScreenshots':
+      return "a.media_type = 'photo' AND a.is_screenshot = 1 AND a.created_at < ?";
+    case 'recordings':
+      return "a.media_type = 'video' AND a.is_screen_recording = 1";
+    case 'messengers':
+      return 'a.source_app IS NOT NULL';
     case 'blurry':
       return "a.media_type = 'photo' AND a.is_screenshot = 0 AND an.status = 'ok' AND an.blur_score < ?";
     case 'videos':
@@ -65,13 +84,14 @@ function listCondition(kind: 'screenshots' | 'blurry' | 'videos'): string {
   }
 }
 
-function listParams(
-  kind: 'screenshots' | 'blurry' | 'videos',
-  thresholds: CategoryThresholds,
-): number[] {
+function listParams(kind: ListCategoryKind, thresholds: CategoryThresholds): number[] {
   switch (kind) {
     case 'screenshots':
+    case 'recordings':
+    case 'messengers':
       return [];
+    case 'oldScreenshots':
+      return [thresholds.now - OLD_SCREENSHOT_AGE_MS];
     case 'blurry':
       return [thresholds.blurThreshold];
     case 'videos':
@@ -79,10 +99,15 @@ function listParams(
   }
 }
 
-function listOrder(kind: 'screenshots' | 'blurry' | 'videos'): string {
+function listOrder(kind: ListCategoryKind): string {
   switch (kind) {
     case 'screenshots':
+    case 'messengers':
       return 'a.created_at DESC';
+    case 'oldScreenshots':
+      return 'a.created_at ASC';
+    case 'recordings':
+      return 'a.file_size DESC';
     case 'blurry':
       return 'an.blur_score ASC';
     case 'videos':
@@ -92,7 +117,7 @@ function listOrder(kind: 'screenshots' | 'blurry' | 'videos'): string {
 
 async function listSummary(
   db: SQLiteDatabase,
-  kind: 'screenshots' | 'blurry' | 'videos',
+  kind: ListCategoryKind,
   thresholds: CategoryThresholds,
 ): Promise<CategorySummary> {
   const row = await db.getFirstAsync<{ items: number | null; bytes: number | null }>(
@@ -108,14 +133,27 @@ export async function getCategorySummaries(
   db: SQLiteDatabase,
   thresholds: CategoryThresholds,
 ): Promise<Record<CategoryKind, CategorySummary>> {
-  const [similar, duplicates, screenshots, blurry, videos] = await Promise.all([
-    groupSummary(db, 'similar'),
-    groupSummary(db, 'duplicates'),
-    listSummary(db, 'screenshots', thresholds),
-    listSummary(db, 'blurry', thresholds),
-    listSummary(db, 'videos', thresholds),
-  ]);
-  return { similar, duplicates, screenshots, blurry, videos };
+  const [similar, duplicates, screenshots, oldScreenshots, blurry, videos, recordings, messengers] =
+    await Promise.all([
+      groupSummary(db, 'similar'),
+      groupSummary(db, 'duplicates'),
+      listSummary(db, 'screenshots', thresholds),
+      listSummary(db, 'oldScreenshots', thresholds),
+      listSummary(db, 'blurry', thresholds),
+      listSummary(db, 'videos', thresholds),
+      listSummary(db, 'recordings', thresholds),
+      listSummary(db, 'messengers', thresholds),
+    ]);
+  return {
+    similar,
+    duplicates,
+    screenshots,
+    oldScreenshots,
+    blurry,
+    videos,
+    recordings,
+    messengers,
+  };
 }
 
 export async function getQuickCleanSummary(db: SQLiteDatabase): Promise<QuickCleanSummary> {
@@ -140,7 +178,7 @@ export async function getQuickCleanSummary(db: SQLiteDatabase): Promise<QuickCle
 
 export async function getCategoryItems(
   db: SQLiteDatabase,
-  kind: 'screenshots' | 'blurry' | 'videos',
+  kind: ListCategoryKind,
   thresholds: CategoryThresholds,
 ): Promise<MediaItem[]> {
   const rows = await db.getAllAsync<MediaItemRow>(

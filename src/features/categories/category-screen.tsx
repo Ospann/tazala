@@ -20,7 +20,12 @@ import type { CategoryKind, CategoryScreenKind, MediaGroup } from '@/db/categori
 import { getDatabase } from '@/db/database';
 import type { MediaItem } from '@/db/media-item';
 import { addToTrash } from '@/db/trash-repository';
-import { categoryIcons, quickCleanIcon } from '@/features/dashboard/category-meta';
+import {
+  categoryIcons,
+  categoryOrder,
+  quickCleanIcon,
+  videoCategories,
+} from '@/features/dashboard/category-meta';
 import { useLibraryStore } from '@/stores/library-store';
 import { useScanStore } from '@/stores/scan-store';
 import { createStyles, useTheme } from '@/theme/theme-provider';
@@ -31,10 +36,8 @@ import { suggestedFromGroups } from './suggestions';
 import { useCategoryData } from './use-category-data';
 import { VideoRow } from './video-row';
 
-const kinds: readonly CategoryKind[] = ['similar', 'duplicates', 'screenshots', 'blurry', 'videos'];
-
 export function isCategoryKind(value: unknown): value is CategoryKind {
-  return typeof value === 'string' && (kinds as readonly string[]).includes(value);
+  return typeof value === 'string' && (categoryOrder as readonly string[]).includes(value);
 }
 
 export function CategoryScreen({ kind }: { kind: CategoryScreenKind }) {
@@ -209,7 +212,7 @@ export function CategoryScreen({ kind }: { kind: CategoryScreenKind }) {
         contentContainerStyle={styles.listContent}
       />
     );
-  } else if (kind === 'videos') {
+  } else if (kind !== 'quick' && videoCategories.has(kind)) {
     content = (
       <FlashList<MediaItem>
         data={data.items}

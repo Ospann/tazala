@@ -107,7 +107,8 @@ final class PhotoLibrary {
 
   private static func describe(_ asset: PHAsset) -> [String: Any] {
     let isVideo = asset.mediaType == .video
-    let size = fileSize(of: asset)
+    let resources = PHAssetResource.assetResources(for: asset)
+    let size = fileSize(of: asset, resources: resources)
     var info: [String: Any] = [
       "id": asset.localIdentifier,
       "uri": "ph://\(asset.localIdentifier)",
@@ -119,6 +120,11 @@ final class PhotoLibrary {
       "fileSize": size.bytes,
       "fileSizeEstimated": size.estimated,
       "isScreenshot": asset.mediaSubtypes.contains(.photoScreenshot),
+      "isScreenRecording": MediaClassifier.isScreenRecording(
+        isVideo: isVideo,
+        originalFilenames: isVideo ? resources.map(\.originalFilename) : []
+      ),
+      "sourceApp": NSNull(),
       "isFavorite": asset.isFavorite,
     ]
     if isVideo {
@@ -127,8 +133,10 @@ final class PhotoLibrary {
     return info
   }
 
-  private static func fileSize(of asset: PHAsset) -> (bytes: Double, estimated: Bool) {
-    let resources = PHAssetResource.assetResources(for: asset)
+  private static func fileSize(
+    of asset: PHAsset,
+    resources: [PHAssetResource]
+  ) -> (bytes: Double, estimated: Bool) {
     var total: Int64 = 0
     for resource in resources {
       if let size = resource.value(forKey: "fileSize") as? NSNumber {

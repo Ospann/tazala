@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
+import app.tazala.scanner.core.MediaClassifier
 
 data class MediaAsset(
   val id: Long,
@@ -18,6 +19,8 @@ data class MediaAsset(
   val fileSize: Long,
   val durationMs: Long,
   val isScreenshot: Boolean,
+  val isScreenRecording: Boolean,
+  val sourceApp: String?,
   val isFavorite: Boolean,
 ) {
   val uri: Uri
@@ -41,6 +44,8 @@ data class MediaAsset(
       "fileSize" to size,
       "fileSizeEstimated" to estimated,
       "isScreenshot" to isScreenshot,
+      "isScreenRecording" to isScreenRecording,
+      "sourceApp" to sourceApp,
       "isFavorite" to isFavorite,
     )
     if (isVideo) {
@@ -177,17 +182,20 @@ class MediaLibrary(private val resolver: ContentResolver) {
       val bucket = cursor.stringOrEmpty(bucketIndex)
       val path = cursor.stringOrEmpty(pathIndex)
       val createdAt = if (taken > 0) taken else added
+      val isVideo = cursor.getInt(typeIndex) == MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO
       assets.add(
         MediaAsset(
           id = cursor.getLong(idIndex),
-          isVideo = cursor.getInt(typeIndex) == MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO,
+          isVideo = isVideo,
           createdAt = createdAt,
           modifiedAt = if (modified > 0) modified else createdAt,
           width = if (rotated) rawHeight else rawWidth,
           height = if (rotated) rawWidth else rawHeight,
           fileSize = cursor.longOrZero(sizeIndex),
           durationMs = cursor.longOrZero(durationIndex),
-          isScreenshot = isScreenshotLocation(bucket, path),
+          isScreenshot = MediaClassifier.isScreenshot(bucket, path),
+          isScreenRecording = MediaClassifier.isScreenRecording(isVideo, bucket, path),
+          sourceApp = MediaClassifier.sourceApp(bucket, path),
           isFavorite = cursor.intOrZero(favoriteIndex) == 1,
         ),
       )
@@ -212,9 +220,6 @@ class MediaLibrary(private val resolver: ContentResolver) {
       if (isVideo) MediaStore.Video.Media.EXTERNAL_CONTENT_URI else MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
       id,
     )
-
-    fun isScreenshotLocation(bucket: String, path: String): Boolean =
-      bucket.contains("screenshot", ignoreCase = true) || path.contains("screenshot", ignoreCase = true)
   }
 }
 

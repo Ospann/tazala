@@ -112,6 +112,21 @@
       "title": "Quick clean",
       "description": "Exact duplicates and similar shots in one place. The best photo in each group stays; the rest are marked. Check the marks, then move them to the Tazala trash — nothing is deleted until you confirm in the trash.",
       "empty": "No duplicates or similar shots found."
+    },
+    "oldScreenshots": {
+      "title": "Old screenshots",
+      "description": "Screenshots older than 30 days, oldest first. Most of them are no longer needed.",
+      "empty": "No screenshots older than 30 days."
+    },
+    "recordings": {
+      "title": "Screen recordings",
+      "description": "Screen recordings, largest first. They often take up a lot of space.",
+      "empty": "No screen recordings found."
+    },
+    "messengers": {
+      "title": "From messengers",
+      "description": "Photos and videos saved by WhatsApp and Telegram, newest first. Memes, forwarded pictures and receipts usually end up here.",
+      "empty": "No WhatsApp or Telegram media found."
     }
   },
   "category": {
@@ -174,7 +189,12 @@
     "unmute": "Unmute",
     "random_all": "Random photos and videos",
     "random_photo": "Random photos",
-    "random_video": "Random videos"
+    "random_video": "Random videos",
+    "largestTitle": "Largest first",
+    "largestHint": "The 200 heaviest files you haven't reviewed",
+    "onThisDayTitle": "On this day",
+    "onThisDayHint_one": "{{formatted}} file from this date in past years",
+    "onThisDayHint_other": "{{formatted}} files from this date in past years"
   },
   "trash": {
     "title": "Tazala trash",

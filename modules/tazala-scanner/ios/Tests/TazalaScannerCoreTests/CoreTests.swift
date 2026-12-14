@@ -217,3 +217,16 @@ enum TestImages {
     return GrayImage(width: image.width, height: image.height, pixels: pixels)!
   }
 }
+
+final class MediaClassifierTests: XCTestCase {
+  func testDetectsScreenRecordingByOriginalFilename() {
+    XCTAssertTrue(
+      MediaClassifier.isScreenRecording(isVideo: true, originalFilenames: ["RPReplay_Final1700000000.MP4"])
+    )
+  }
+
+  func testIgnoresRegularVideosAndPhotos() {
+    XCTAssertFalse(MediaClassifier.isScreenRecording(isVideo: true, originalFilenames: ["IMG_0001.MOV"]))
+    XCTAssertFalse(MediaClassifier.isScreenRecording(isVideo: false, originalFilenames: ["RPReplay.MP4"]))
+  }
+}

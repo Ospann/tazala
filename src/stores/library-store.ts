@@ -34,6 +34,7 @@ export function currentThresholds() {
   return {
     blurThreshold: BLUR_THRESHOLD,
     largeVideoBytes: useSettingsStore.getState().largeVideoMb * 1024 * 1024,
+    now: Date.now(),
   };
 }
 

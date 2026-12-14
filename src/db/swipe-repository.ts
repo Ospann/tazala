@@ -16,6 +16,18 @@ export interface SwipeMonth {
   reviewed: number;
 }
 
+export type SwipeDeck = 'random' | 'largest' | 'on-this-day';
+
+export const SWIPE_DECKS: readonly SwipeDeck[] = ['random', 'largest', 'on-this-day'];
+
+export function isSwipeDeck(value: string): value is SwipeDeck {
+  return (SWIPE_DECKS as readonly string[]).includes(value);
+}
+
+const DAY_EXPRESSION = "strftime('%m-%d', a.created_at / 1000, 'unixepoch', 'localtime')";
+const YEAR_EXPRESSION = "strftime('%Y', a.created_at / 1000, 'unixepoch', 'localtime')";
+const ON_THIS_DAY = `${DAY_EXPRESSION} = strftime('%m-%d', 'now', 'localtime') AND ${YEAR_EXPRESSION} < strftime('%Y', 'now', 'localtime')`;
+
 const MONTH_EXPRESSION = "strftime('%Y-%m', a.created_at / 1000, 'unixepoch', 'localtime')";
 
 function mediaTypeClause(filter: MediaFilter): { sql: string; params: string[] } {
@@ -43,9 +55,24 @@ export async function getSwipeMonths(
   );
 }
 
+export async function getOnThisDayCount(
+  db: SQLiteDatabase,
+  filter: MediaFilter = 'all',
+): Promise<number> {
+  const mediaType = mediaTypeClause(filter);
+  const row = await db.getFirstAsync<{ total: number }>(
+    `SELECT COUNT(*) AS total FROM assets a
+    WHERE a.created_at > 0 AND ${ON_THIS_DAY}
+      AND a.id NOT IN (SELECT asset_id FROM swipe_decisions)
+      AND a.id NOT IN (SELECT asset_id FROM trash)${mediaType.sql}`,
+    mediaType.params,
+  );
+  return row?.total ?? 0;
+}
+
 export async function getSwipeQueue(
   db: SQLiteDatabase,
-  month: string | 'random',
+  month: string,
   filter: MediaFilter = 'all',
 ): Promise<MediaItem[]> {
   const mediaType = mediaTypeClause(filter);
@@ -53,13 +80,28 @@ export async function getSwipeQueue(
     FROM assets a
     WHERE a.id NOT IN (SELECT asset_id FROM swipe_decisions)
       AND a.id NOT IN (SELECT asset_id FROM trash)${mediaType.sql}`;
-  const rows =
-    month === 'random'
-      ? await db.getAllAsync<MediaItemRow>(`${base} ORDER BY RANDOM() LIMIT 200`, mediaType.params)
-      : await db.getAllAsync<MediaItemRow>(
-          `${base} AND ${MONTH_EXPRESSION} = ? ORDER BY a.created_at, a.id`,
-          [...mediaType.params, month],
-        );
+  let rows: MediaItemRow[];
+  if (month === 'random') {
+    rows = await db.getAllAsync<MediaItemRow>(
+      `${base} ORDER BY RANDOM() LIMIT 200`,
+      mediaType.params,
+    );
+  } else if (month === 'largest') {
+    rows = await db.getAllAsync<MediaItemRow>(
+      `${base} ORDER BY a.file_size DESC, a.id LIMIT 200`,
+      mediaType.params,
+    );
+  } else if (month === 'on-this-day') {
+    rows = await db.getAllAsync<MediaItemRow>(
+      `${base} AND a.created_at > 0 AND ${ON_THIS_DAY} ORDER BY a.created_at DESC, a.id`,
+      mediaType.params,
+    );
+  } else {
+    rows = await db.getAllAsync<MediaItemRow>(
+      `${base} AND ${MONTH_EXPRESSION} = ? ORDER BY a.created_at, a.id`,
+      [...mediaType.params, month],
+    );
+  }
   return rows.map(toMediaItem);
 }
 

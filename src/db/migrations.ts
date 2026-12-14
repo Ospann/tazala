@@ -66,6 +66,13 @@ export const migrations: Migration[] = [
       'CREATE INDEX IF NOT EXISTS idx_similar_groups_asset ON similar_groups(asset_id)',
     ],
   },
+  {
+    version: 2,
+    statements: [
+      'ALTER TABLE assets ADD COLUMN is_screen_recording INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE assets ADD COLUMN source_app TEXT',
+    ],
+  },
 ];
 
 export const latestSchemaVersion = migrations.reduce((max, m) => Math.max(max, m.version), 0);
