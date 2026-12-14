@@ -1,7 +1,8 @@
 import AppKit
 
+let playFormat = CommandLine.arguments.count > 4 && CommandLine.arguments[4] == "play"
 let width: CGFloat = 1320
-let height: CGFloat = 2868
+let height: CGFloat = playFormat ? 2347 : 2868
 
 func color(_ hex: UInt32, _ alpha: CGFloat = 1) -> NSColor {
   NSColor(srgbRed: CGFloat((hex >> 16) & 0xff) / 255, green: CGFloat((hex >> 8) & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: alpha)
@@ -33,11 +34,11 @@ func caption(_ text: String) {
   style.alignment = .center
   style.lineSpacing = 6
   let attributes: [NSAttributedString.Key: Any] = [
-    .font: NSFont.systemFont(ofSize: 92, weight: .heavy),
+    .font: NSFont.systemFont(ofSize: 84, weight: .heavy),
     .foregroundColor: NSColor.white,
     .paragraphStyle: style,
   ]
-  let rect = NSRect(x: 90, y: height - 560, width: width - 180, height: 420)
+  let rect = NSRect(x: 150, y: height - 580, width: width - 300, height: 440)
   (text as NSString).draw(with: rect, options: [.usesLineFragmentOrigin], attributes: attributes)
 }
 
@@ -57,7 +58,7 @@ func phoneShot(source: String, caption text: String, output: String) {
   let screen = NSImage(contentsOfFile: source)!
   let pixel = screen.representations.first!
   let sourceWidth = CGFloat(pixel.pixelsWide), sourceHeight = CGFloat(pixel.pixelsHigh)
-  let cropTop: CGFloat = 96
+  let cropTop: CGFloat = sourceHeight >= 2800 ? 190 : 96
   let crop = NSRect(x: 0, y: 0, width: sourceWidth, height: sourceHeight - cropTop)
   render(output) {
   background()
@@ -84,30 +85,24 @@ func phoneShot(source: String, caption text: String, output: String) {
   }
 }
 
-func privacyShot(source: String, caption text: String, subtitle: String, output: String) {
-  let screen = NSImage(contentsOfFile: source)!
-  let pixel = screen.representations.first!
-  let sourceWidth = CGFloat(pixel.pixelsWide), sourceHeight = CGFloat(pixel.pixelsHigh)
+func privacyShot(disc discImagePath: String, caption text: String, subtitle: String, output: String) {
+  let discImage = NSImage(contentsOfFile: discImagePath)!
   render(output) {
   background()
   caption(text)
-  let disc = NSRect(x: (width - 980) / 2, y: 900, width: 980, height: 980)
-  color(0xF5FAF9).setFill()
-  NSBezierPath(ovalIn: disc).fill()
-  let cropPixels = NSRect(x: 360, y: sourceHeight - 1460, width: 720, height: 720)
-  let ratio = screen.size.width / sourceWidth
-  let crop = NSRect(x: cropPixels.minX * ratio, y: cropPixels.minY * ratio, width: cropPixels.width * ratio, height: cropPixels.height * ratio)
+  let discSide: CGFloat = playFormat ? 820 : 980
+  let disc = NSRect(x: (width - discSide) / 2, y: height * 0.31, width: discSide, height: discSide)
   NSGraphicsContext.saveGraphicsState()
-  NSBezierPath(ovalIn: disc.insetBy(dx: 6, dy: 6)).addClip()
-  screen.draw(in: disc.insetBy(dx: 70, dy: 70), from: crop, operation: .sourceOver, fraction: 1)
+  NSBezierPath(ovalIn: disc).addClip()
+  discImage.draw(in: disc, from: .zero, operation: .copy, fraction: 1)
   NSGraphicsContext.restoreGraphicsState()
-  sparkle(center: CGPoint(x: width - 230, y: 1830), radius: 70, fill: NSColor.white)
-  sparkle(center: CGPoint(x: 210, y: 1020), radius: 42, fill: color(0xFFB4A8))
-  sparkle(center: CGPoint(x: width - 190, y: 980), radius: 30, fill: color(0xD3F1EC))
+  sparkle(center: CGPoint(x: disc.maxX - 30, y: disc.maxY - 50), radius: 70, fill: NSColor.white)
+  sparkle(center: CGPoint(x: disc.minX + 40, y: disc.minY + 120), radius: 42, fill: color(0xFFB4A8))
+  sparkle(center: CGPoint(x: disc.maxX + 20, y: disc.minY + 80), radius: 30, fill: color(0xD3F1EC))
   let style = NSMutableParagraphStyle()
   style.alignment = .center
   style.lineSpacing = 8
-  (subtitle as NSString).draw(with: NSRect(x: 120, y: 420, width: width - 240, height: 360), options: [.usesLineFragmentOrigin], attributes: [
+  (subtitle as NSString).draw(with: NSRect(x: 120, y: height * 0.31 - 480, width: width - 240, height: 360), options: [.usesLineFragmentOrigin], attributes: [
     .font: NSFont.systemFont(ofSize: 56, weight: .semibold),
     .foregroundColor: color(0xE6FFFA),
     .paragraphStyle: style,
@@ -117,19 +112,31 @@ func privacyShot(source: String, caption text: String, subtitle: String, output:
 
 let shots = CommandLine.arguments[1]
 let out = CommandLine.arguments[2]
+let disc = CommandLine.arguments[3]
 let captions: [String: [String]] = [
-  "ru": ["Освободите место\nза пару минут", "Оставляем лучший\nкадр из серии", "Разбирайте галерею\nсвайпами", "Ничего не удаляется\nбез подтверждения", "Фото не покидают\nтелефон"],
-  "en": ["Free up space\nin minutes", "Keep the best shot\nof every series", "Review your gallery\nwith swipes", "Nothing is deleted\nwithout your OK", "Your photos never\nleave your phone"],
+  "ru": ["Освободите место\nза пару минут", "Оставляем лучший\nкадр из серии", "Разбирайте галерею\nсвайпами", "Ничего не удаляется\nбез подтверждения", "Фото не покидают\nтелефон", "Дубликаты и серии —\nв одно касание"],
+  "en": ["Free up space\nin minutes", "Keep the best shot\nof every series", "Review your gallery\nwith swipes", "Nothing is deleted\nwithout your OK", "Your photos never\nleave your phone", "Duplicates and series\nin one tap"],
+  "kk": ["Орынды бірнеше\nминутта босатыңыз", "Сериядан ең жақсы\nкадр қалады", "Галереяны свайппен\nреттеңіз", "Растаусыз ештеңе\nжойылмайды", "Фотолар телефоннан\nшықпайды", "Көшірмелер мен сериялар —\nбір түртумен"],
+  "uz": ["Bir necha daqiqada\njoy boʻshating", "Seriyadan eng yaxshi\nkadr qoladi", "Galereyani svayp\nbilan saralang", "Tasdiqlamasangiz\nhech narsa oʻchmaydi", "Suratlar telefondan\nchiqmaydi", "Dublikat va seriyalar —\nbir bosishda"],
+  "ky": ["Бир нече мүнөттө\nорун бошотуңуз", "Сериядан эң жакшы\nкадр калат", "Галереяны свайп\nменен иреттеңиз", "Ырастоосуз эч нерсе\nөчүрүлбөйт", "Сүрөттөр телефондон\nчыкпайт", "Дубликаттар жана\nсериялар — бир басууда"],
+  "tr": ["Dakikalar içinde\nyer açın", "Seriden en iyi\nkare kalır", "Galerinizi kaydırarak\ndüzenleyin", "Onayınız olmadan\nhiçbir şey silinmez", "Fotoğraflarınız\ntelefonda kalır", "Kopyalar ve seriler\ntek dokunuşla"],
+  "uk": ["Звільніть місце\nза кілька хвилин", "Залишаємо найкращий\nкадр із серії", "Розбирайте галерею\nсвайпами", "Нічого не видаляється\nбез підтвердження", "Фото не залишають\nтелефон", "Дублікати й серії —\nв один дотик"],
 ]
 let subtitles = [
-  "ru": "Весь анализ — на устройстве. Без интернета, аккаунтов, рекламы и трекинга.",
-  "en": "All analysis happens on device. No internet, accounts, ads or tracking.",
+  "ru": "Весь анализ — на устройстве. Без аккаунтов и трекинга, фото никуда не загружаются.",
+  "en": "All analysis happens on device. No accounts or tracking, photos are never uploaded.",
+  "kk": "Барлық талдау құрылғыда. Аккаунт пен бақылау жоқ, фотолар ешқайда жүктелмейді.",
+  "uz": "Barcha tahlil qurilmada. Akkaunt va kuzatuv yoʻq, suratlar hech qayerga yuklanmaydi.",
+  "ky": "Бардык талдоо түзмөктө. Аккаунт жана көзөмөл жок, сүрөттөр эч жакка жүктөлбөйт.",
+  "tr": "Tüm analiz cihazda yapılır. Hesap ve takip yok, fotoğraflar hiçbir yere yüklenmez.",
+  "uk": "Увесь аналіз — на пристрої. Без акаунтів і стеження, фото нікуди не завантажуються.",
 ]
 let names = ["1-dashboard", "2-similar", "3-swipe", "4-trash"]
-for language in ["ru", "en"] {
+for language in ["ru", "en", "kk", "uz", "ky", "tr", "uk"] {
   for (index, name) in names.enumerated() {
     phoneShot(source: "\(shots)/\(language)-\(name).png", caption: captions[language]![index], output: "\(out)/\(language)-\(index + 1).png")
   }
-  privacyShot(source: "\(shots)/en-5-privacy.png", caption: captions[language]![4], subtitle: subtitles[language]!, output: "\(out)/\(language)-5.png")
+  privacyShot(disc: disc, caption: captions[language]![4], subtitle: subtitles[language]!, output: "\(out)/\(language)-5.png")
+  phoneShot(source: "\(shots)/\(language)-6-quick.png", caption: captions[language]![5], output: "\(out)/\(language)-6.png")
 }
 print("ok")
