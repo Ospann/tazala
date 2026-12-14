@@ -293,5 +293,12 @@
     "downloading": "Downloading from iCloud… {{percent}}%",
     "cancel": "Cancel download",
     "failed": "This video can’t be played"
+  },
+  "share": {
+    "action": "Share result",
+    "dialogTitle": "Share result",
+    "cardTitle": "Freed up on my phone",
+    "cardBody": "Duplicates, blurry shots and old screenshots, cleaned in minutes",
+    "message": "{{size}} freed up on my phone with Tazala. Photos never leave the phone."
   }
 }

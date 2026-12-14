@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Modal, Pressable, View } from 'react-native';
 import Animated, {
   Easing,
@@ -17,11 +17,14 @@ import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Sparkle } from '@/components/motion/sparkle';
 import { useCountUp } from '@/components/motion/use-count-up';
+import { ShareCard } from '@/features/share/share-card';
+import { shareResult } from '@/features/share/share-result';
 import { createStyles, useTheme } from '@/theme/theme-provider';
 import { useFormat } from '@/utils/use-format';
 
 interface CelebrationProps {
   freedBytes: number;
+  totalFreedBytes: number;
   deletedCount: number;
   showIosHint: boolean;
   onClose: () => void;
@@ -89,7 +92,13 @@ function Shockwave({ color, reduceMotion }: { color: string; reduceMotion: boole
   return <Animated.View style={[styles.shockwave, { borderColor: color }, style]} />;
 }
 
-export function Celebration({ freedBytes, deletedCount, showIosHint, onClose }: CelebrationProps) {
+export function Celebration({
+  freedBytes,
+  totalFreedBytes,
+  deletedCount,
+  showIosHint,
+  onClose,
+}: CelebrationProps) {
   const styles = useStyles();
   const theme = useTheme();
   const { t } = useTranslation();
@@ -99,6 +108,22 @@ export function Celebration({ freedBytes, deletedCount, showIosHint, onClose }: 
   const reduceMotion = useReducedMotion();
   const animatedBytes = useCountUp(freedBytes, 1300, 0);
   const freed = format.bytesParts(animatedBytes);
+  const cardRef = useRef<View>(null);
+  const [sharing, setSharing] = useState(false);
+  const sharedBytes = Math.max(totalFreedBytes, freedBytes);
+
+  const share = async () => {
+    setSharing(true);
+    try {
+      await shareResult(
+        cardRef,
+        t('share.message', { size: format.bytes(sharedBytes) }),
+        t('share.dialogTitle'),
+      );
+    } finally {
+      setSharing(false);
+    }
+  };
 
   useEffect(() => {
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -118,6 +143,14 @@ export function Celebration({ freedBytes, deletedCount, showIosHint, onClose }: 
   return (
     <Modal transparent animationType="fade" visible onRequestClose={onClose} statusBarTranslucent>
       <View style={styles.overlay} accessibilityViewIsModal>
+        <View
+          style={styles.offscreen}
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <ShareCard ref={cardRef} freedBytes={sharedBytes} />
+        </View>
         <View style={styles.sheet}>
           <View style={styles.burst}>
             <Shockwave color={theme.colors.primaryBright} reduceMotion={reduceMotion} />
@@ -164,6 +197,13 @@ export function Celebration({ freedBytes, deletedCount, showIosHint, onClose }: 
             </View>
           ) : null}
           <Button label={t('common.great')} onPress={onClose} />
+          <Button
+            label={t('share.action')}
+            variant="ghost"
+            icon="share-outline"
+            loading={sharing}
+            onPress={() => void share()}
+          />
         </View>
         <Pressable
           style={styles.backdrop}
@@ -182,6 +222,11 @@ const useStyles = createStyles((theme) => ({
     justifyContent: 'center',
     padding: theme.spacing.xl,
     backgroundColor: theme.colors.overlay,
+  },
+  offscreen: {
+    position: 'absolute',
+    left: -10000,
+    top: 0,
   },
   backdrop: {
     position: 'absolute',

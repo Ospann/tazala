@@ -40,6 +40,7 @@ export function TrashScreen() {
   const [filter, setFilter] = useState<MediaFilter>('all');
   const segments = useMediaFilterSegments();
   const revision = useLibraryStore((state) => state.revision);
+  const totalFreedBytes = useLibraryStore((state) => state.freedBytes);
 
   useEffect(() => {
     preloadInterstitial();
@@ -262,6 +263,7 @@ export function TrashScreen() {
       {outcome ? (
         <Celebration
           freedBytes={outcome.freedBytes}
+          totalFreedBytes={totalFreedBytes}
           deletedCount={outcome.deletedCount}
           showIosHint={Platform.OS === 'ios'}
           onClose={() => {
