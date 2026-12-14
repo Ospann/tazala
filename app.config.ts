@@ -5,7 +5,7 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 import { withDangerousMod, type ConfigPlugin } from 'expo/config-plugins';
 
 const APP_ID = process.env.TAZALA_APP_ID ?? 'app.tazala';
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 const ADMOB_TEST_IOS_APP_ID = 'ca-app-pub-3940256099942544~1458002511';
 const ADMOB_TEST_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';
 
@@ -44,6 +44,7 @@ export default ({ config }: ConfigContext): ExpoConfig =>
     },
     ios: {
       bundleIdentifier: APP_ID,
+      appStoreUrl: process.env.TAZALA_APP_STORE_URL || undefined,
       supportsTablet: false,
       infoPlist: {
         NSPhotoLibraryUsageDescription:

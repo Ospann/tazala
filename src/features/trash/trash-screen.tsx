@@ -19,6 +19,7 @@ import { getDatabase } from '@/db/database';
 import { matchesMediaFilter, type MediaFilter, type MediaItem } from '@/db/media-item';
 import { getTrashItems, restoreFromTrash } from '@/db/trash-repository';
 import { preloadInterstitial, showInterstitial } from '@/features/ads/interstitial-ad';
+import { maybeRequestReview } from '@/features/review/store-review';
 import { useLibraryStore } from '@/stores/library-store';
 import { createStyles, useTheme } from '@/theme/theme-provider';
 import { useFormat } from '@/utils/use-format';
@@ -263,7 +264,10 @@ export function TrashScreen() {
           freedBytes={outcome.freedBytes}
           deletedCount={outcome.deletedCount}
           showIosHint={Platform.OS === 'ios'}
-          onClose={() => setOutcome(null)}
+          onClose={() => {
+            setOutcome(null);
+            void maybeRequestReview();
+          }}
         />
       ) : null}
       {viewerIndex !== null ? (

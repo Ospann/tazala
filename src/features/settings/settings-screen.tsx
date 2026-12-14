@@ -11,6 +11,7 @@ import { Screen } from '@/components/screen';
 import { LARGE_VIDEO_OPTIONS_MB } from '@/config';
 import { getDatabase } from '@/db/database';
 import { resetSwipeDecisions } from '@/db/swipe-repository';
+import { openStorePage } from '@/features/review/store-review';
 import { regroup, runScan } from '@/features/scan/scan-service';
 import { useLibraryStore } from '@/stores/library-store';
 import { useScanStore } from '@/stores/scan-store';
@@ -153,6 +154,12 @@ export function SettingsScreen() {
               icon="shield-checkmark-outline"
               variant="secondary"
               onPress={() => router.push('/privacy')}
+            />
+            <Button
+              label={t('settings.rateApp')}
+              icon="star-outline"
+              variant="secondary"
+              onPress={() => void openStorePage()}
             />
             {__DEV__ ? (
               <Button

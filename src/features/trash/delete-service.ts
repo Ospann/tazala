@@ -46,6 +46,9 @@ export async function deleteFromLibrary(ids: readonly string[]): Promise<DeleteO
         break;
       }
     }
+    if (outcome.deletedCount > 0) {
+      await incrementStat(db, 'successfulDeletes', 1);
+    }
   } finally {
     await useLibraryStore.getState().refresh();
   }
