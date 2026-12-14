@@ -209,7 +209,7 @@ function SummaryItem({
   return (
     <View style={styles.summaryItem} accessible accessibilityLabel={`${value} ${label}`}>
       <Icon name={icon} size={18} color="primary" />
-      <AppText variant="bodyStrong" numberOfLines={1} adjustsFontSizeToFit>
+      <AppText variant="bodyStrong" numberOfLines={1}>
         {value}
       </AppText>
       <AppText variant="caption" tone="secondary" numberOfLines={1}>
